@@ -1187,60 +1187,11 @@
 
         <div class="ba-panel">
           <div class="ba-controls">
-            <div class="segmented" role="tablist" aria-label="統合前後の切り替え">
-              <button type="button" class="seg-btn active" id="ba-btn-before" role="tab" aria-selected="true" aria-controls="ba-view-before">いまの状態</button>
-              <button type="button" class="seg-btn" id="ba-btn-after" role="tab" aria-selected="false" aria-controls="ba-view-after">LIFE OSで統合</button>
-            </div>
-            <span class="ba-caption" id="ba-caption">5つのサービスが別々に動き、歩数データも重複している</span>
-          </div>
-
-          <!-- Before View -->
-          <div id="ba-view-before" role="tabpanel">
-            <div class="ba-before-grid">
-              <div class="app-node">
-                <div>
-                  <div class="app-node-name">スマートウォッチ</div>
-                  <div class="app-node-val mono">歩数 4,210歩<br>心拍 68 bpm</div>
-                </div>
-                <span class="app-tag dup">歩数が重複・過去</span>
-              </div>
-              <div class="app-node">
-                <div>
-                  <div class="app-node-name">スマホ万歩計</div>
-                  <div class="app-node-val mono">歩数 3,890歩<br>移動 2.9 km</div>
-                </div>
-                <span class="app-tag dup">歩数が重複・過去</span>
-              </div>
-              <div class="app-node">
-                <div>
-                  <div class="app-node-name">カレンダー</div>
-                  <div class="app-node-val mono">15:00 締切<br>翌09:00 練習</div>
-                </div>
-                <span class="app-tag">動かせない予定</span>
-              </div>
-              <div class="app-node">
-                <div>
-                  <div class="app-node-name">食事管理アプリ</div>
-                  <div class="app-node-val mono">12:20 昼食<br>記録済み</div>
-                </div>
-                <span class="app-tag">過去記録のみ</span>
-              </div>
-              <div class="app-node">
-                <div>
-                  <div class="app-node-name">睡眠トラッカー</div>
-                  <div class="app-node-val mono">昨夜 5h40m<br>起床 06:45</div>
-                </div>
-                <span class="app-tag">過去記録のみ</span>
-              </div>
-            </div>
-            <div class="ba-before-footer">
-              <span>それぞれのアプリは過去の記録を表示するだけ。互いにつながっていない。</span>
-              <span>「で、今から何をすればいいか」は自分で考える必要がある。</span>
-            </div>
+            <span class="ba-caption">5つの入力を1本の時間軸に集約し、次の行動を1件だけ出す</span>
           </div>
 
           <!-- After View -->
-          <div id="ba-view-after" class="hidden" role="tabpanel">
+          <div id="ba-view-after">
             <div class="ba-after-layout">
               <div class="ba-inputs">
                 <div class="ba-input-row"><span>スマートウォッチ</span><span class="mono">活動・歩数</span></div>
@@ -1879,29 +1830,6 @@
         const preset = DEMO_DATA[currentDomain].presets[currentPresetIdx];
         drawSprite(demoCanvas, preset.sprite, f, preset.isWarn);
       }
-
-      // Section 2: Before / After Toggle
-      const baBtnBefore = document.getElementById("ba-btn-before");
-      const baBtnAfter = document.getElementById("ba-btn-after");
-      const baViewBefore = document.getElementById("ba-view-before");
-      const baViewAfter = document.getElementById("ba-view-after");
-      const baCaption = document.getElementById("ba-caption");
-
-      function setBeforeAfter(mode) {
-        const isBefore = (mode === "before");
-        baBtnBefore.classList.toggle("active", isBefore);
-        baBtnBefore.setAttribute("aria-selected", String(isBefore));
-        baBtnAfter.classList.toggle("active", !isBefore);
-        baBtnAfter.setAttribute("aria-selected", String(!isBefore));
-        baViewBefore.classList.toggle("hidden", !isBefore);
-        baViewAfter.classList.toggle("hidden", isBefore);
-        baCaption.textContent = isBefore
-          ? "5つのサービスが別々に動き、歩数データも重複している"
-          : "5つの入力を1本の時間軸に集約し、次の行動を1件だけ出す";
-      }
-
-      baBtnBefore.addEventListener("click", () => setBeforeAfter("before"));
-      baBtnAfter.addEventListener("click", () => setBeforeAfter("after"));
 
       // Section 3: Interactive Demo Rendering
       const domainTabs = document.querySelectorAll(".domain-tab");
