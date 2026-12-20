@@ -55,6 +55,15 @@
       color: var(--ink-primary);
     }
 
+    /* Japanese line breaking: break at phrase boundaries, avoid orphans */
+    p, li, td, th, h1, h2, h3, span, div {
+      word-break: auto-phrase;
+      line-break: strict;
+    }
+    p, li { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+    .nw { display: inline-block; }
+
     .mono {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -896,6 +905,30 @@
     .swatch.proposed { background-color: var(--accent-action); }
     .swatch.warn { background-color: var(--accent-warn); }
 
+    .demo-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+
+    .demo-links-label {
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+
+    .demo-links a {
+      color: var(--accent-action);
+      font-weight: 500;
+    }
+
+    .demo-links a:hover,
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
     .demo-footnote {
       margin-top: 10px;
       font-size: 12px;
@@ -1121,7 +1154,8 @@
       <nav class="site-nav" aria-label="ページ内ナビゲーション">
         <a href="#demo">デモ</a>
         <a href="#architecture">仕組み</a>
-        <a href="#roadmap">現在地</a>
+        <!-- <a href="#roadmap">現在地</a> -->
+        <a href="https://ryvekt-web.pages.dev/">RYVEKT</a>
       </nav>
     </div>
   </header>
@@ -1131,7 +1165,7 @@
     <section class="section section-tight-top">
       <div class="container hero-grid">
         <div>
-          <h1 class="hero-title">予定と体調から、次にやることを一つだけ決める。</h1>
+          <h1 class="hero-title"><span class="nw">予定と体調から、</span><span class="nw">次にやることを</span><span class="nw">一つだけ決める。</span></h1>
           <p class="hero-body">食事や睡眠の記録とカレンダーの予定をまとめて読み取り、「今から何を何時にやるか」を1件だけ通知します。記録を振り返るアプリではなく、次の行動を逆算する健康タイミングエンジンです。</p>
           <a href="#demo" class="cta-btn">デモで1日を試す</a>
           <p class="hero-note">休憩プランナー「RestPilot」を土台に、物流・スポーツチーム・個人向けのアプリを同じエンジンの上に載せています。</p>
@@ -1150,7 +1184,7 @@
               <div>
                 <div class="notif-kicker">次の行動（1件のみ）</div>
                 <div class="notif-title mono">14:30 散歩 20分</div>
-                <div class="notif-reason">昼食から約2時間・次の予定まで30分</div>
+                <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">次の予定まで30分</span></div>
               </div>
             </div>
 
@@ -1182,8 +1216,8 @@
     <!-- Section 2: Problem & Integration -->
     <section class="section" id="why">
       <div class="container">
-        <h2 class="section-title">記録アプリは増えたけれど、次の1時間を決めてくれるものがない。</h2>
-        <p class="section-lead">スマートウォッチも食事アプリも過去の数字は教えてくれます。ただ実際の1日には、配送の締切や朝9時の練習のように動かせない予定が入っています。LIFE OSはバラバラなアプリのデータと動かせない予定を同じ時間軸に並べ、動かせる行動のタイミングを逆算します。</p>
+        <h2 class="section-title"><span class="nw">記録アプリは増えたけれど、</span><span class="nw">次の1時間を決めてくれる</span><span class="nw">ものがない。</span></h2>
+        <p class="section-lead">スマートウォッチも食事アプリも過去の数字は教えてくれます。ただ実際の1日には、配送の締切や朝9時の練習のように動かせない予定が入っています。<span class="nw">LIFE OS</span>はバラバラなアプリのデータと動かせない予定を同じ時間軸に並べ、動かせる行動のタイミングを逆算します。</p>
 
         <div class="ba-panel">
           <div class="ba-controls">
@@ -1226,7 +1260,7 @@
               <div class="ba-output-card">
                 <div class="notif-kicker">出力は1件だけ</div>
                 <div class="notif-title mono">14:30 散歩 20分</div>
-                <div class="notif-reason">昼食から約2時間・15:00の予定まで30分</div>
+                <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">15:00の予定まで30分</span></div>
               </div>
             </div>
           </div>
@@ -1237,7 +1271,7 @@
     <!-- Section 3: Interactive Demo (Main Showcase) -->
     <section class="section" id="demo">
       <div class="container">
-        <h2 class="section-title">同じエンジンの上に、用途別のアプリを載せる。</h2>
+        <h2 class="section-title"><span class="nw">同じエンジンの上に、</span><span class="nw">用途別のアプリを載せる。</span></h2>
         <p class="section-lead">領域タブと時刻を切り替えると、デバイス画面の通知と1日のタイムラインが組み替わります。</p>
 
         <div class="demo-shell">
@@ -1307,6 +1341,12 @@
             <span class="legend-item"><span class="swatch proposed"></span>LIFE OSの提案</span>
             <span class="legend-item"><span class="swatch warn"></span>締切警告（自動変更しない）</span>
           </div>
+          <div class="demo-links">
+            <span class="demo-links-label">実際に動くデモ</span>
+            <a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener">RestPilot v2（物流）↗</a>
+            <a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener">life-agent（個人）↗</a>
+            <a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener">Floor OS（飲食）↗</a>
+          </div>
           <p class="demo-footnote">※デモ内の時刻・走行時間・施設空き状況は動作イメージ用の仮データです。「◯」の閾値はPoCで根拠を取得した後に確定します。</p>
         </div>
       </div>
@@ -1315,7 +1355,7 @@
     <!-- Section 4: Engine Architecture -->
     <section class="section" id="architecture">
       <div class="container">
-        <h2 class="section-title">裏側の仕組み：State → Planner → Action</h2>
+        <h2 class="section-title"><span class="nw">裏側の仕組み：</span><span class="nw">State → Planner → Action</span></h2>
         <p class="section-lead">物流でもスポーツでも個人でも、やっている計算の構造は同じです。入力とルールを差し替えるだけで別の現場に載ります。</p>
 
         <div class="arch-diagram">
@@ -1385,28 +1425,7 @@
       </div>
     </section>
 
-    <!-- Section 5: Design Principles -->
-    <section class="section" id="principles">
-      <div class="container">
-        <h2 class="section-title">作るときに決めている3つのこと</h2>
-        <div class="ruled-list">
-          <div class="ruled-row">
-            <div class="ruled-label">健康データは端末から出さない</div>
-            <p class="ruled-desc">睡眠や体調の記録は端末内で処理し、サーバーへ送信しません。</p>
-          </div>
-          <div class="ruled-row">
-            <div class="ruled-label">毎回かならず理由を添える</div>
-            <p class="ruled-desc">どの予定と体の記録から逆算したかを、毎回通知の中に明記します。</p>
-          </div>
-          <div class="ruled-row">
-            <div class="ruled-label">医療の代わりにはしない</div>
-            <p class="ruled-desc">出すのは行動スケジュールの提案であり、診断や治療の助言ではありません。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: Current Progress -->
+    <!-- Section 6: Current Progress (hidden for now)
     <section class="section" id="roadmap">
       <div class="container">
         <h2 class="section-title">いまどこまでできているか</h2>
@@ -1450,6 +1469,7 @@
         </table>
       </div>
     </section>
+    -->
   </main>
 
   <!-- Section 7: Footer -->
@@ -1457,9 +1477,8 @@
     <div class="container footer-inner">
       <div class="mono">LIFE OS by RYVEKT</div>
       <div class="footer-links">
-        <!-- 公開時に連絡先メールアドレスまたはフォームURLへ差し替え -->
-        <span>お問い合わせ（準備中）</span>
-        <span>プライバシーポリシー（公開時追加）</span>
+        <a href="https://ryvekt-web.pages.dev/">RYVEKT</a>
+        <a href="https://ryvekt-web.pages.dev/#contact">お問い合わせ</a>
       </div>
     </div>
   </footer>
