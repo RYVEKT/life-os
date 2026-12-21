@@ -1,0 +1,308 @@
+/* CTA Button */
+.cta-btn {
+  display: inline-block;
+  background-color: var(--accent-action);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-action);
+  transition: opacity 0.15s ease;
+}
+
+.cta-btn:hover {
+  opacity: 0.9;
+}
+
+/* Segmented Control */
+.segmented {
+  display: inline-flex;
+  background-color: var(--bg-ground);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.seg-btn.active {
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+/* Phone Frame (9:19.5 vertical ratio feel, flat hairline border) */
+.phone-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.iphone-frame {
+  width: 286px;
+  min-height: 620px;
+  background-color: var(--bg-white);
+  border: 1px solid #BFC4BC;
+  border-radius: 30px;
+  padding: 14px 14px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.iphone-notch {
+  width: 68px;
+  height: 14px;
+  background-color: var(--ink-primary);
+  border-radius: 99px;
+  margin: 0 auto 12px;
+}
+
+.iphone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--line-hairline);
+  margin-bottom: 14px;
+}
+
+.now-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-primary);
+}
+
+.now-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-action);
+  animation: calm-pulse 2.6s ease-in-out infinite;
+}
+
+.now-dot.warn {
+  background-color: var(--accent-warn);
+}
+
+@keyframes calm-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Notification Card */
+.notif-box {
+  border: 1px solid var(--accent-action);
+  background-color: var(--accent-action-soft);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.notif-box.warn {
+  border-color: var(--accent-warn);
+  background-color: var(--accent-warn-soft);
+}
+
+.notif-kicker {
+  font-size: 11px;
+  color: var(--accent-action);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.notif-box.warn .notif-kicker {
+  color: var(--accent-warn);
+}
+
+.notif-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.notif-reason {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Mini Timeline inside Phone */
+.mini-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.mini-timeline-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding-bottom: 2px;
+}
+
+.phone-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+}
+
+.tl-item.fixed {
+  background-color: var(--fixed-fill);
+  color: var(--ink-muted);
+  border: 1px solid transparent;
+}
+
+.tl-item.logged {
+  background-color: var(--bg-white);
+  color: var(--ink-primary);
+  border: 1px solid var(--line-hairline);
+}
+
+.tl-item.proposed {
+  background-color: var(--accent-action-soft);
+  color: var(--ink-primary);
+  border: 1px solid var(--accent-action);
+  font-weight: 500;
+}
+
+.tl-item.warn {
+  background-color: var(--accent-warn-soft);
+  color: var(--ink-primary);
+  border: 1px solid var(--accent-warn);
+  font-weight: 500;
+}
+
+.tl-time {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.tl-item.proposed .tl-time {
+  color: var(--accent-action);
+}
+
+.tl-item.warn .tl-time {
+  color: var(--accent-warn);
+}
+
+/* Status Chips */
+.status-chip {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-hairline);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.status-chip.action {
+  border-color: var(--accent-action);
+  background-color: var(--accent-action-soft);
+  color: var(--accent-action);
+  font-weight: 500;
+}
+
+.status-chip.warn {
+  border-color: var(--accent-warn);
+  background-color: var(--accent-warn-soft);
+  color: var(--accent-warn);
+  font-weight: 500;
+}
+
+/* Horizontal Day Timeline Rail */
+.day-rail-wrap {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.day-rail-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.day-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rail-block {
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.rail-block.fixed {
+  background-color: var(--fixed-fill);
+  color: var(--ink-muted);
+}
+
+.rail-block.logged {
+  background-color: var(--bg-white);
+  border: 1px solid var(--line-hairline);
+  color: var(--ink-primary);
+}
+
+.rail-block.proposed {
+  background-color: var(--accent-action-soft);
+  border: 1px solid var(--accent-action);
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.rail-block.warn {
+  background-color: var(--accent-warn-soft);
+  border: 1px solid var(--accent-warn);
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.rail-block-time {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.rail-block.proposed .rail-block-time {
+  color: var(--accent-action);
+}
+
+.rail-block.warn .rail-block-time {
+  color: var(--accent-warn);
+}
