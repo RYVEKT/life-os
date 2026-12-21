@@ -1,5 +1,7 @@
-import { createDemoController } from "./demo.js?v=20261221";
-import { createSpriteAnimator, drawSprite } from "./sprite-renderer.js?v=20261221";
+import { createDemoController } from "./demo.js?v=20261221-3";
+import { createSpriteAnimator, drawSprite } from "./sprite-renderer.js?v=20261221-3";
+import { initChromeControls } from "./pxbar.js?v=20261221-3";
+import { initGomisensoFooter } from "./gomisenso.js?v=20261221-3";
 
 const heroCanvas = document.getElementById("hero-sprite");
 const demoCanvas = document.getElementById("demo-sprite");
@@ -24,6 +26,8 @@ createDemoController({
 
 animator.renderCurrent();
 animator.start();
+initChromeControls();
+initGomisensoFooter();
 
 /**
  * Highlight the header nav link corresponding to the section currently in view.
@@ -46,10 +50,7 @@ function initSectionNavSpy() {
     }
   });
 
-  const topSections = [
-    document.querySelector(".section-tight-top"),
-    document.getElementById("why"),
-  ].filter(Boolean);
+  const topSections = [document.querySelector(".section-tight-top")].filter(Boolean);
 
   let currentId = null;
 

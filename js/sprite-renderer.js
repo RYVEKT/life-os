@@ -1,9 +1,9 @@
-import { SPRITES } from "./data/sprites.js?v=20261221";
+import { SPRITES } from "./data/sprites.js?v=20261221-3";
 
 const DEFAULT_PALETTE = {
-  ink: "#141615",
-  accentAction: "#1F6B4E",
-  accentWarn: "#A8401F",
+  ink: "#09090B",
+  accentAction: "#0055FF",
+  accentWarn: "#C2410C",
 };
 
 export const SPRITE_LABELS = {

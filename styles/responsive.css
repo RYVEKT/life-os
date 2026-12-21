@@ -1,4 +1,26 @@
-@media (max-width: 940px) {
+@media (max-width: 1023px) {
+  .ryvekt-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rf-brand {
+    grid-column: span 2;
+  }
+
+  .rf-col {
+    grid-column: span 1;
+  }
+
+  .rf-status {
+    grid-column: span 2;
+  }
+
+  .rf-col a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -39,6 +61,10 @@
     align-items: center;
   }
 
+  .device-phone .iphone-frame {
+    max-width: 380px;
+  }
+
   .ipad-frame,
   .personal-context-panel {
     min-height: 0;
@@ -54,11 +80,33 @@
   }
 
   .cta-box {
-    padding: 24px;
+    padding: 28px 24px;
   }
 }
 
 @media (max-width: 760px) {
+  .site-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .demo-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .domain-tab {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-hairline);
+    justify-content: flex-start;
+  }
+
+  .domain-tab:last-child {
+    border-bottom: 0;
+  }
+
   .arch-diagram {
     padding: 16px;
     overflow-x: visible;
@@ -73,62 +121,57 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 639px) {
   .section {
     padding: 64px 0;
   }
 
   .section-tight-top {
-    padding-top: 40px;
+    padding: 48px 0 64px;
   }
 
   .cta-section {
-    padding: 56px 0;
+    padding: 56px 0 64px;
   }
 
-  .site-nav {
-    gap: 14px;
-    font-size: 14px;
+  .ryvekt-footer-inner {
+    padding-top: 56px;
   }
 
-  .site-nav a.nav-external {
-    padding-left: 12px;
+  .rf-meta {
+    margin-top: 48px;
   }
 
-  .demo-shell,
-  .ba-panel,
-  .cta-box {
-    padding: 16px;
+  .gomisenso-canvas {
+    height: 240px;
+  }
+
+  .ba-controls,
+  .ba-stage,
+  .demo-body {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .context-kv-row {
     grid-template-columns: 1fr;
     gap: 2px;
   }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 @media (max-width: 400px) {
-  .container {
-    padding: 0 16px;
-  }
-
+  .brand-sep,
   .brand-sub {
     display: none;
   }
 
-  .demo-shell,
-  .ba-panel,
-  .cta-box {
-    padding: 14px;
-  }
-
-  .iphone-frame {
-    border-radius: 24px;
-    padding: 12px 13px 16px;
-  }
-
   .tl-item {
-    grid-template-columns: 52px 1fr;
+    grid-template-columns: 48px 1fr;
     gap: 6px;
     padding: 7px 8px;
   }
@@ -144,6 +187,7 @@
   }
 
   .now-dot,
+  .specimen-pulse,
   .is-updated {
     animation: none;
   }
@@ -155,7 +199,7 @@
   .domain-tab,
   .time-btn,
   .site-nav a,
-  .footer-links a,
+  .rf-col a,
   .notif-box,
   .ipad-alert-strip {
     transition: none;
