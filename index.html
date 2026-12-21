@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/tokens.css?v=20261221">
-  <link rel="stylesheet" href="styles/base.css?v=20261221">
-  <link rel="stylesheet" href="styles/layout.css?v=20261221">
-  <link rel="stylesheet" href="styles/components.css?v=20261221">
-  <link rel="stylesheet" href="styles/sections.css?v=20261221">
-  <link rel="stylesheet" href="styles/responsive.css?v=20261221">
+  <link rel="stylesheet" href="styles/tokens.css?v=20261221-2">
+  <link rel="stylesheet" href="styles/base.css?v=20261221-2">
+  <link rel="stylesheet" href="styles/layout.css?v=20261221-2">
+  <link rel="stylesheet" href="styles/components.css?v=20261221-2">
+  <link rel="stylesheet" href="styles/sections.css?v=20261221-2">
+  <link rel="stylesheet" href="styles/responsive.css?v=20261221-2">
 </head>
 <body id="top">
   <a href="#main" class="skip-link">本文へ移動</a>
@@ -112,12 +112,12 @@
               <div class="ba-input-row"><span>睡眠トラッカー</span><span class="mono">5h40m</span></div>
             </div>
 
-            <svg class="ba-connectors" width="48" height="190" viewBox="0 0 48 190" fill="none" aria-hidden="true">
-              <path d="M0 18 H24 V95 H48" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 56 H24 V95" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 95 H48" stroke="#141615" stroke-width="1"/>
-              <path d="M0 134 H24 V95" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 172 H24 V95" stroke="#A9B0A6" stroke-width="1"/>
+            <svg class="ba-connectors" width="44" height="204" viewBox="0 0 44 204" fill="none" aria-hidden="true">
+              <path d="M0 19 H22 V102 H44" stroke="#A9B0A6" stroke-width="1"/>
+              <path d="M0 60 H22 V102" stroke="#A9B0A6" stroke-width="1"/>
+              <path d="M0 102 H44" stroke="#141615" stroke-width="1"/>
+              <path d="M0 144 H22 V102" stroke="#A9B0A6" stroke-width="1"/>
+              <path d="M0 185 H22 V102" stroke="#A9B0A6" stroke-width="1"/>
             </svg>
 
             <svg class="ba-flow-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -246,46 +246,46 @@
 
         <div class="arch-diagram">
           <!-- Desktop Horizontal Diagram -->
-          <svg class="arch-svg-desktop" width="880" height="156" viewBox="0 0 880 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StateからPlannerを経てActionを出す構造図。制約を満たせなければ再計画ループし、締切超過時は自動変更せず警告を出す。">
+          <svg class="arch-svg-desktop" width="920" height="176" viewBox="0 0 920 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StateからPlannerを経てActionを出す構造図。制約を満たせなければ再計画ループし、締切超過時は自動変更せず警告を出す。">
             <!-- State box -->
-            <rect x="1" y="24" width="210" height="72" rx="4" fill="#FFFFFF" stroke="#141615" stroke-width="1"/>
-            <text x="16" y="48" fill="#5C635F" font-family="IBM Plex Mono, monospace" font-size="11">01</text>
-            <text x="38" y="48" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">State</text>
-            <text x="16" y="72" fill="#5C635F" font-family="IBM Plex Sans JP, sans-serif" font-size="12">固定予定・体の状態・環境</text>
+            <rect x="1" y="24" width="224" height="80" rx="4" fill="#FFFFFF" stroke="#141615" stroke-width="1"/>
+            <text x="16" y="50" fill="#4D5450" font-family="IBM Plex Mono, monospace" font-size="13">01</text>
+            <text x="40" y="50" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600">State</text>
+            <text x="16" y="80" fill="#4D5450" font-family="IBM Plex Sans JP, sans-serif" font-size="14">固定予定・体の状態・環境</text>
 
             <!-- Arrow State -> Planner -->
-            <line x1="211" y1="60" x2="294" y2="60" stroke="#141615" stroke-width="1"/>
-            <polyline points="288,55 294,60 288,65" stroke="#141615" stroke-width="1" fill="none"/>
+            <line x1="225" y1="64" x2="294" y2="64" stroke="#141615" stroke-width="1.2"/>
+            <polyline points="288,59 294,64 288,69" stroke="#141615" stroke-width="1.2" fill="none"/>
 
             <!-- Planner box -->
-            <rect x="295" y="24" width="250" height="72" rx="4" fill="#FFFFFF" stroke="#141615" stroke-width="1"/>
-            <text x="310" y="48" fill="#5C635F" font-family="IBM Plex Mono, monospace" font-size="11">02</text>
-            <text x="332" y="48" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Planner</text>
-            <text x="310" y="72" fill="#5C635F" font-family="IBM Plex Sans JP, sans-serif" font-size="12">ルール・閾値で候補作成と制約検証</text>
+            <rect x="295" y="24" width="276" height="80" rx="4" fill="#FFFFFF" stroke="#141615" stroke-width="1"/>
+            <text x="310" y="50" fill="#4D5450" font-family="IBM Plex Mono, monospace" font-size="13">02</text>
+            <text x="334" y="50" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600">Planner</text>
+            <text x="310" y="80" fill="#4D5450" font-family="IBM Plex Sans JP, sans-serif" font-size="14">ルール・閾値で候補作成と制約検証</text>
 
             <!-- Replan loop under Planner -->
-            <path d="M485 96 V128 H355 V100" stroke="#5C635F" stroke-width="1" stroke-dasharray="4 3"/>
-            <polyline points="350,106 355,100 360,106" stroke="#5C635F" stroke-width="1" fill="none"/>
-            <text x="420" y="146" text-anchor="middle" fill="#5C635F" font-family="IBM Plex Sans JP, sans-serif" font-size="11.5">制約を満たせなければ再計画</text>
+            <path d="M500 104 V140 H366 V108" stroke="#4D5450" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <polyline points="361,114 366,108 371,114" stroke="#4D5450" stroke-width="1.2" fill="none"/>
+            <text x="433" y="162" text-anchor="middle" fill="#4D5450" font-family="IBM Plex Sans JP, sans-serif" font-size="13.5">制約を満たせなければ再計画</text>
 
             <!-- Arrow Planner -> Action -->
-            <line x1="545" y1="48" x2="628" y2="48" stroke="#1F6B4E" stroke-width="1.2"/>
-            <polyline points="622,43 628,48 622,53" stroke="#1F6B4E" stroke-width="1.2" fill="none"/>
+            <line x1="571" y1="50" x2="640" y2="50" stroke="#1F6B4E" stroke-width="1.4"/>
+            <polyline points="634,45 640,50 634,55" stroke="#1F6B4E" stroke-width="1.4" fill="none"/>
 
             <!-- Action box -->
-            <rect x="629" y="16" width="250" height="58" rx="4" fill="#EBF3EF" stroke="#1F6B4E" stroke-width="1"/>
-            <text x="644" y="39" fill="#1F6B4E" font-family="IBM Plex Mono, monospace" font-size="11">03</text>
-            <text x="666" y="39" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Action</text>
-            <text x="644" y="59" fill="#141615" font-family="IBM Plex Sans JP, sans-serif" font-size="12">「◯時に◯◯」を理由つきで1件通知</text>
+            <rect x="641" y="14" width="278" height="66" rx="4" fill="#EBF3EF" stroke="#1F6B4E" stroke-width="1"/>
+            <text x="656" y="40" fill="#1F6B4E" font-family="IBM Plex Mono, monospace" font-size="13">03</text>
+            <text x="680" y="40" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600">Action</text>
+            <text x="656" y="64" fill="#141615" font-family="IBM Plex Sans JP, sans-serif" font-size="14">「◯時に◯◯」を理由つきで1件通知</text>
 
             <!-- Warning branch -->
-            <path d="M545 80 H585 V112 H628" stroke="#A8401F" stroke-width="1"/>
-            <polyline points="622,107 628,112 622,117" stroke="#A8401F" stroke-width="1" fill="none"/>
-            <rect x="629" y="92" width="250" height="42" rx="4" fill="#F9ECE7" stroke="#A8401F" stroke-width="1"/>
-            <text x="644" y="117" fill="#A8401F" font-family="IBM Plex Sans JP, sans-serif" font-size="12" font-weight="500">締切超過時：計画は変えず警告のみ</text>
+            <path d="M571 84 H606 V120 H640" stroke="#A8401F" stroke-width="1.2"/>
+            <polyline points="634,115 640,120 634,125" stroke="#A8401F" stroke-width="1.2" fill="none"/>
+            <rect x="641" y="96" width="278" height="48" rx="4" fill="#F9ECE7" stroke="#A8401F" stroke-width="1"/>
+            <text x="656" y="125" fill="#A8401F" font-family="IBM Plex Sans JP, sans-serif" font-size="14" font-weight="500">締切超過時：計画は変えず警告のみ</text>
           </svg>
 
-          <!-- Mobile Vertical Flow Diagram (shown <= 640px) -->
+          <!-- Mobile Vertical Flow Diagram (shown <= 760px) -->
           <div class="arch-flow-mobile" aria-label="StateからPlannerを経てActionを出す縦型フロー図">
             <div class="arch-node">
               <div class="arch-node-head">
@@ -360,12 +360,11 @@
         <div class="cta-box">
           <div class="cta-box-copy">
             <h2 class="cta-box-title" id="cta-heading">実際に動くデモを試す・PoCをご相談ください</h2>
-            <p class="cta-box-desc">物流向けの「RestPilot v2」や個人向けの「life-agent」はブラウザからそのまま操作できます。業務・チームへの導入やPoCのご相談も受け付けています。</p>
+            <p class="cta-box-desc">物流向けの「RestPilot v2」はブラウザからそのまま操作できます。業務・チームへの導入やPoCのご相談も受け付けています。</p>
           </div>
           <div class="cta-actions">
             <a href="https://ryvekt-web.pages.dev/#contact" class="cta-btn" target="_blank" rel="noopener noreferrer">PoC・お問い合わせ<span class="ext-arrow" aria-hidden="true">↗</span></a>
             <a href="https://restpilot-v2-3x3.pages.dev/" class="cta-btn-secondary" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://ryvekt.github.io/life-agent/" class="cta-btn-secondary" target="_blank" rel="noopener noreferrer">life-agent（個人）<span class="ext-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>

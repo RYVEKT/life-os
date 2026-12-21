@@ -6,7 +6,7 @@
   gap: 6px;
   background-color: var(--accent-action);
   color: var(--ink-on-accent);
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 500;
   padding: 12px 22px;
   border-radius: var(--radius-md);
@@ -30,7 +30,7 @@
   gap: 6px;
   background-color: var(--bg-white);
   color: var(--ink-primary);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 500;
   padding: 11px 18px;
   border-radius: var(--radius-md);
@@ -61,9 +61,9 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 500;
-  padding: 7px 14px;
+  padding: 8px 15px;
   border-radius: var(--radius-sm);
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -91,11 +91,11 @@
 
 .iphone-frame {
   width: 100%;
-  max-width: 286px;
+  max-width: 316px;
   background-color: var(--bg-white);
   border: 1px solid var(--line-device);
   border-radius: 30px;
-  padding: 14px 14px 18px;
+  padding: 14px 16px 18px;
   display: flex;
   flex-direction: column;
 }
@@ -113,7 +113,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
   padding: 0 4px 10px;
   border-bottom: 1px solid var(--line-hairline);
@@ -124,7 +124,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-primary);
   white-space: nowrap;
 }
@@ -167,7 +167,7 @@
   border: 1px solid var(--accent-action);
   background-color: var(--accent-action-soft);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 12px 13px;
   display: flex;
   gap: 10px;
   align-items: flex-start;
@@ -181,7 +181,7 @@
 }
 
 .notif-kicker {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--accent-action);
   font-weight: 600;
   line-height: 1.4;
@@ -193,7 +193,7 @@
 }
 
 .notif-title {
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.38;
   color: var(--ink-primary);
@@ -201,7 +201,7 @@
 }
 
 .notif-reason {
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ink-muted);
 }
@@ -216,7 +216,7 @@
 }
 
 .mini-timeline-label {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
   padding-bottom: 2px;
 }
@@ -229,12 +229,12 @@
 
 .tl-item {
   display: grid;
-  grid-template-columns: 52px 1fr;
+  grid-template-columns: 56px 1fr;
   gap: 8px;
   align-items: baseline;
-  font-size: 12.5px;
-  line-height: 1.45;
-  padding: 8px 9px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
 }
 
@@ -265,7 +265,7 @@
 }
 
 .tl-time {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
   white-space: nowrap;
 }
@@ -281,9 +281,9 @@
 /* Status Chips & Sync Badge */
 .status-chip {
   display: inline-block;
-  font-size: 12px;
-  line-height: 1.35;
-  padding: 2px 8px;
+  font-size: 13px;
+  line-height: 1.38;
+  padding: 3px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line-control);
   color: var(--ink-muted);
@@ -308,10 +308,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
-  line-height: 1.3;
+  font-size: 12.5px;
+  line-height: 1.35;
   font-weight: 500;
-  padding: 1px 6px;
+  padding: 2px 7px;
   margin-top: 3px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-white);
@@ -336,7 +336,7 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
   margin-bottom: 8px;
 }
@@ -348,10 +348,10 @@
 }
 
 .rail-block {
-  padding: 7px 8px;
+  padding: 8px 9px;
   border-radius: var(--radius-sm);
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .rail-block.fixed {
@@ -381,7 +381,7 @@
 
 .rail-block-time {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
   margin-bottom: 2px;
   white-space: nowrap;
