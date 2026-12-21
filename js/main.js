@@ -1,7 +1,7 @@
-import { createDemoController } from "./demo.js?v=20261221-3";
-import { createSpriteAnimator, drawSprite } from "./sprite-renderer.js?v=20261221-3";
-import { initChromeControls } from "./pxbar.js?v=20261221-3";
-import { initGomisensoFooter } from "./gomisenso.js?v=20261221-3";
+import { createDemoController } from "./demo.js?v=20261221-4";
+import { createSpriteAnimator, drawSprite } from "./sprite-renderer.js?v=20261221-4";
+import { initChromeControls } from "./pxbar.js?v=20261221-4";
+import { initGomisensoFooter } from "./gomisenso.js?v=20261221-4";
 
 const heroCanvas = document.getElementById("hero-sprite");
 const demoCanvas = document.getElementById("demo-sprite");

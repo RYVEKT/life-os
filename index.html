@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LIFE OS — 予定と体調から、次にやることを一つだけ決める | RYVEKT</title>
-  <meta name="description" content="食事や睡眠などの体の状態とカレンダーの予定をつなぎ、「今から何を何時にやるか」を一つだけ提案する健康タイミングエンジン。">
+  <title>LIFE OS — 予定と体調から、いつ何をするかを逆算する | RYVEKT</title>
+  <meta name="description" content="食事や睡眠などの体の状態とカレンダーの予定をつなぎ、「今から何を何時にやるか」を根拠つきで提案する健康タイミングエンジン。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LIFE OS — 予定と体調から、次にやることを一つだけ決める">
-  <meta property="og:description" content="食事や睡眠などの体の状態とカレンダーの予定をつなぎ、「今から何を何時にやるか」を一つだけ提案する健康タイミングエンジン。">
+  <meta property="og:title" content="LIFE OS — 予定と体調から、いつ何をするかを逆算する">
+  <meta property="og:description" content="食事や睡眠などの体の状態とカレンダーの予定をつなぎ、「今から何を何時にやるか」を根拠つきで提案する健康タイミングエンジン。">
   <meta property="og:url" content="https://ryvekt.github.io/life-os/">
   <meta property="og:image" content="https://ryvekt.github.io/life-os/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/tokens.css?v=20261221-3">
-  <link rel="stylesheet" href="styles/base.css?v=20261221-3">
-  <link rel="stylesheet" href="styles/layout.css?v=20261221-3">
-  <link rel="stylesheet" href="styles/components.css?v=20261221-3">
-  <link rel="stylesheet" href="styles/sections.css?v=20261221-3">
-  <link rel="stylesheet" href="styles/responsive.css?v=20261221-3">
+  <link rel="stylesheet" href="styles/tokens.css?v=20261221-4">
+  <link rel="stylesheet" href="styles/base.css?v=20261221-4">
+  <link rel="stylesheet" href="styles/layout.css?v=20261221-4">
+  <link rel="stylesheet" href="styles/components.css?v=20261221-4">
+  <link rel="stylesheet" href="styles/sections.css?v=20261221-4">
+  <link rel="stylesheet" href="styles/responsive.css?v=20261221-4">
 </head>
 <body id="top">
   <a href="#main" class="skip-link">本文へ移動</a>
@@ -87,8 +87,8 @@
             <span class="accent-dot" aria-hidden="true"></span>
             <span class="micro-label">LIFE OS — BY RYVEKT</span>
           </div>
-          <h1 class="hero-title"><span class="nw">予定と体調から、</span><span class="nw">次にやることを</span><span class="nw">一つだけ決める。</span></h1>
-          <p class="hero-body jp-body">食事や睡眠の記録とカレンダーの予定をまとめて読み取り、「今から何を何時にやるか」を1件だけ通知します。記録を振り返るアプリではなく、次の行動を逆算する健康タイミングエンジンです。</p>
+          <h1 class="hero-title"><span class="nw">予定と体調から、</span><span class="nw">いつ何をするかを</span><span class="nw">逆算する。</span></h1>
+          <p class="hero-body jp-body">食事や睡眠の記録とカレンダーの予定をまとめて読み取り、「今から何を何時にやるか」を理由つきで提案します。記録を振り返るアプリではなく、次の行動を逆算する健康タイミングエンジンです。</p>
           <div class="hero-cta-row">
             <a href="#demo" class="cta-btn">
               <span>デモで1日を試す</span>
@@ -116,7 +116,7 @@
               <div class="notif-box">
                 <canvas id="hero-sprite" class="pixel-canvas" width="24" height="24" role="img" aria-label="散歩のドット絵アイコン">散歩のドット絵アイコン</canvas>
                 <div>
-                  <div class="notif-kicker">次の行動（1件のみ）</div>
+                  <div class="notif-kicker">次の行動の提案</div>
                   <div class="notif-title mono">14:30 散歩 20分</div>
                   <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">次の予定まで30分</span></div>
                 </div>
@@ -144,7 +144,7 @@
             </div>
 
             <div class="hero-specimen-foot">
-              <span>SINGLE ACTION · REASONED</span>
+              <span>NEXT ACTION · REASONED</span>
               <span>SAMPLE DATA</span>
             </div>
           </div>
@@ -164,7 +164,7 @@
 
         <div class="ba-panel">
           <div class="ba-controls">
-            <span class="ba-caption">5つの入力を1本の時間軸に集約し、次の行動を1件だけ出す</span>
+            <span class="ba-caption">5つの入力を1本の時間軸に集約し、いま取るべき行動を提案する</span>
             <span class="micro-label" style="color: var(--ink-muted);">TIMELINE SYNTHESIS</span>
           </div>
 
@@ -196,7 +196,7 @@
                 <ul class="ba-core-list">
                   <li>重複した歩数データを統合し、いまの体の状態を整理</li>
                   <li>15:00の固定予定を動かせない制約としてロック</li>
-                  <li>空いた30分枠に収まる候補から1件だけ逆算</li>
+                  <li>空いた30分枠に収まる最適な行動を逆算</li>
                 </ul>
               </div>
 
@@ -211,7 +211,7 @@
               </svg>
 
               <div class="ba-output-card">
-                <div class="notif-kicker">出力は1件だけ</div>
+                <div class="notif-kicker">根拠つきで提案</div>
                 <div class="notif-title mono">14:30 散歩 20分</div>
                 <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">15:00の予定まで30分</span></div>
               </div>
@@ -354,7 +354,7 @@
             <rect x="641" y="14" width="278" height="66" rx="6" fill="#EFF6FF" stroke="#0055FF" stroke-width="1.2"/>
             <text x="656" y="40" fill="#0055FF" font-family="JetBrains Mono, monospace" font-size="12.5">03</text>
             <text x="680" y="40" fill="#09090B" font-family="Inter, sans-serif" font-size="17" font-weight="600">Action</text>
-            <text x="656" y="64" fill="#09090B" font-family="Noto Sans JP, sans-serif" font-size="13.5">「◯時に◯◯」を理由つきで1件通知</text>
+            <text x="656" y="64" fill="#09090B" font-family="Noto Sans JP, sans-serif" font-size="13.5">「◯時に◯◯」を理由つきで通知</text>
 
             <!-- Warning branch -->
             <path d="M571 84 H606 V120 H640" stroke="#C2410C" stroke-width="1.2"/>
@@ -397,7 +397,7 @@
                 <span class="arch-node-num mono">03</span>
                 <span class="arch-node-title">Action</span>
               </div>
-              <p class="arch-node-desc">「◯時に◯◯」を理由つきで1件通知</p>
+              <p class="arch-node-desc">「◯時に◯◯」を理由つきで通知</p>
             </div>
 
             <div class="arch-node is-warn">
@@ -424,9 +424,9 @@
           <div class="ruled-row">
             <div class="ruled-label">
               <span class="step-num mono">03</span>
-              <div>Action<span class="ruled-sub">1件だけ理由つきで出す</span></div>
+              <div>Action<span class="ruled-sub">理由つきで提案を出す</span></div>
             </div>
-            <p class="ruled-desc">「◯時に◯◯」という提案を、なぜ今なのかという根拠とセットで通知します。選択肢を並べて迷わせるのではなく、次の1手に絞ります。</p>
+            <p class="ruled-desc">「◯時に◯◯」という提案を、なぜ今なのかという根拠とセットで通知します。抽象的なアドバイスではなく、いまの予定と体調に合う具体的な行動として届けます。</p>
           </div>
         </div>
       </div>
@@ -459,7 +459,7 @@
       <div class="ryvekt-footer-grid">
         <div class="rf-brand">
           <p class="rf-wordmark">LIFE OS</p>
-          <p class="rf-tagline">予定と体調から、次にやることを一つだけ決める</p>
+          <p class="rf-tagline">予定と体調から、いつ何をするかを逆算する</p>
           <p class="rf-sub micro-label">BY RYVEKT — TOKYO × SYDNEY</p>
         </div>
 
@@ -502,6 +502,6 @@
     ></canvas>
   </footer>
 
-  <script type="module" src="js/main.js?v=20261221-3"></script>
+  <script type="module" src="js/main.js?v=20261221-4"></script>
 </body>
 </html>
