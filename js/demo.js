@@ -1,5 +1,5 @@
-import { DEMO_DATA } from "./data/demo-data.js";
-import { SPRITE_LABELS } from "./sprite-renderer.js";
+import { DEMO_DATA } from "./data/demo-data.js?v=20261221";
+import { SPRITE_LABELS } from "./sprite-renderer.js?v=20261221";
 
 const VALID_TIMELINE_KINDS = new Set(["fixed", "logged", "proposed", "warn"]);
 const VALID_CHIP_KINDS = new Set(["action", "warn"]);
@@ -15,6 +15,25 @@ function escapeHtml(value) {
 
 function sanitizeKind(kind, allowlist, fallback = "") {
   return allowlist.has(kind) ? kind : fallback;
+}
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function triggerUpdateFeedback(elements) {
+  if (prefersReducedMotion()) return;
+  elements.forEach((el) => {
+    if (!el) return;
+    el.classList.remove("is-updated");
+    // Force reflow so subsequent preset changes replay the subtle fade
+    void el.offsetWidth;
+    el.classList.add("is-updated");
+  });
 }
 
 function renderRailBlocksHtml(railBlocks) {
@@ -33,19 +52,28 @@ function renderRailBlocksHtml(railBlocks) {
 
 function renderIpadPanelHtml(ipad) {
   const headersHtml = ipad.headers
-    .map((header) => `<th>${escapeHtml(header)}</th>`)
+    .map((header) => `<th scope="col">${escapeHtml(header)}</th>`)
     .join("");
 
   const rowsHtml = ipad.rows
     .map((row) => {
-      const badge = row[3];
-      const chipKind = sanitizeKind(badge.kind, VALID_CHIP_KINDS);
+      const chipKind = sanitizeKind(row.badge.kind, VALID_CHIP_KINDS);
       const badgeClass = chipKind ? `status-chip ${chipKind}` : "status-chip";
-      return `<tr>
-        <td>${escapeHtml(row[0])}</td>
-        <td>${escapeHtml(row[1])}</td>
-        <td class="mono">${escapeHtml(row[2])}</td>
-        <td><span class="${badgeClass}">${escapeHtml(badge.text)}</span></td>
+      const rowClasses = [];
+      if (row.selected) {
+        rowClasses.push("is-selected");
+        if (ipad.isWarn) rowClasses.push("is-warn");
+      }
+      const trAttr = rowClasses.length ? ` class="${rowClasses.join(" ")}"` : "";
+      const syncBadgeHtml = row.selected
+        ? `<span class="sync-badge${ipad.isWarn ? " warn" : ""}">iPhone同期中</span>`
+        : "";
+
+      return `<tr${trAttr}>
+        <td><div class="ipad-row-entity"><span>${escapeHtml(row.cells[0])}</span>${syncBadgeHtml}</div></td>
+        <td>${escapeHtml(row.cells[1])}</td>
+        <td class="mono">${escapeHtml(row.cells[2])}</td>
+        <td><span class="${badgeClass}">${escapeHtml(row.badge.text)}</span></td>
       </tr>`;
     })
     .join("");
@@ -143,7 +171,7 @@ export function createDemoController({ onPresetChange } = {}) {
   const domainTabs = document.querySelectorAll(".domain-tab");
   const timeButtonsEl = document.getElementById("time-buttons");
   const demoStage = document.getElementById("demo-stage");
-  const leftSlot = document.getElementById("demo-left-slot");
+  const rightSlot = document.getElementById("demo-left-slot");
   const mobileSwitch = document.getElementById("mobile-device-switch");
   const mobBtnPhone = document.getElementById("mob-btn-phone");
   const mobBtnIpad = document.getElementById("mob-btn-ipad");
@@ -162,7 +190,7 @@ export function createDemoController({ onPresetChange } = {}) {
   const requiredElements = [
     timeButtonsEl,
     demoStage,
-    leftSlot,
+    rightSlot,
     mobileSwitch,
     mobBtnPhone,
     mobBtnIpad,
@@ -198,10 +226,8 @@ export function createDemoController({ onPresetChange } = {}) {
     const isPhone = view === "phone";
     mobBtnPhone.classList.toggle("active", isPhone);
     mobBtnIpad.classList.toggle("active", !isPhone);
-    mobBtnPhone.setAttribute("aria-selected", String(isPhone));
-    mobBtnIpad.setAttribute("aria-selected", String(!isPhone));
-    mobBtnPhone.setAttribute("tabindex", isPhone ? "0" : "-1");
-    mobBtnIpad.setAttribute("tabindex", isPhone ? "-1" : "0");
+    mobBtnPhone.setAttribute("aria-pressed", String(isPhone));
+    mobBtnIpad.setAttribute("aria-pressed", String(!isPhone));
   }
 
   function syncTimeButtons(domainObj) {
@@ -222,8 +248,9 @@ export function createDemoController({ onPresetChange } = {}) {
 
         btn.append(timeSpan, descSpan);
         btn.addEventListener("click", () => {
+          if (idx === currentPresetIdx) return;
           currentPresetIdx = idx;
-          render();
+          render({ animate: true });
         });
         timeButtonsEl.appendChild(btn);
         return btn;
@@ -248,10 +275,9 @@ export function createDemoController({ onPresetChange } = {}) {
     phoneReason.textContent = preset.reason;
     phoneTlLabel.textContent = domainObj.phoneTimelineLabel;
     if (demoSprite) {
-      demoSprite.setAttribute(
-        "aria-label",
-        SPRITE_LABELS[preset.sprite] || "状態のドット絵アイコン"
-      );
+      const spriteLabel = SPRITE_LABELS[preset.sprite] || "状態のドット絵アイコン";
+      demoSprite.setAttribute("aria-label", spriteLabel);
+      demoSprite.textContent = spriteLabel;
     }
     phoneTimeline.innerHTML = preset.timeline
       .map((item) => {
@@ -266,7 +292,7 @@ export function createDemoController({ onPresetChange } = {}) {
       .join("");
   }
 
-  function render() {
+  function render({ animate = false } = {}) {
     const domainObj = DEMO_DATA[currentDomain];
     const preset = getCurrentPreset();
     if (!domainObj || !preset) return;
@@ -281,7 +307,6 @@ export function createDemoController({ onPresetChange } = {}) {
       }
     });
 
-    demoStage.classList.toggle("single-phone", !domainObj.hasIpad);
     mobileSwitch.classList.toggle("hidden", !domainObj.hasIpad);
     if (!domainObj.hasIpad) {
       demoStage.dataset.mobileView = "all";
@@ -291,9 +316,18 @@ export function createDemoController({ onPresetChange } = {}) {
 
     syncTimeButtons(domainObj);
     renderPhone(domainObj, preset);
-    leftSlot.innerHTML = domainObj.hasIpad
+    rightSlot.innerHTML = domainObj.hasIpad
       ? renderIpadPanelHtml(preset.ipad)
       : renderPersonalPanelHtml(preset);
+
+    if (animate) {
+      triggerUpdateFeedback([
+        phoneNotifBox,
+        phoneTimeline,
+        rightSlot.querySelector(".ipad-alert-strip"),
+        rightSlot.querySelector(".day-rail"),
+      ]);
+    }
 
     if (typeof onPresetChange === "function") {
       onPresetChange(preset);
@@ -301,10 +335,10 @@ export function createDemoController({ onPresetChange } = {}) {
   }
 
   function selectDomain(nextDomain) {
-    if (!DEMO_DATA[nextDomain]) return;
+    if (!DEMO_DATA[nextDomain] || nextDomain === currentDomain) return;
     currentDomain = nextDomain;
     currentPresetIdx = 0;
-    render();
+    render({ animate: true });
   }
 
   domainTabs.forEach((tab) => {
@@ -312,13 +346,16 @@ export function createDemoController({ onPresetChange } = {}) {
   });
   bindTablistKeyboard(domainTabs, (tab) => selectDomain(tab.dataset.domain));
 
-  mobBtnPhone.addEventListener("click", () => setMobileView("phone"));
-  mobBtnIpad.addEventListener("click", () => setMobileView("ipad"));
-  bindTablistKeyboard([mobBtnPhone, mobBtnIpad], (btn) => {
-    setMobileView(btn === mobBtnPhone ? "phone" : "ipad");
+  mobBtnPhone.addEventListener("click", () => {
+    if (demoStage.dataset.mobileView === "phone") return;
+    setMobileView("phone");
+  });
+  mobBtnIpad.addEventListener("click", () => {
+    if (demoStage.dataset.mobileView === "ipad") return;
+    setMobileView("ipad");
   });
 
-  render();
+  render({ animate: false });
 
   return { getCurrentPreset };
 }
