@@ -4,7 +4,7 @@
   --bg-hover: #E9ECE7;
   --bg-white: #FFFFFF;
   --ink-primary: #141615;
-  --ink-muted: #5C635F;
+  --ink-muted: #4D5450;
   --ink-on-accent: #FFFFFF;
   --line-hairline: #DCDFD9;
   --line-device: #A9B0A6;
@@ -21,6 +21,6 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: 4px;
   --radius-md: 8px;
-  --container-max: 1020px;
+  --container-max: 1060px;
   --header-height: 60px;
 }
