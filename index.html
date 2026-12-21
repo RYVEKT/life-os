@@ -22,9 +22,7 @@
   <link rel="stylesheet" href="styles/sections.css">
   <link rel="stylesheet" href="styles/responsive.css">
 </head>
-<body id="top">
-  <a href="#main" class="skip-link">本文へ移動</a>
-
+<body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -32,14 +30,14 @@
         <span class="brand-sub">by RYVEKT</span>
       </a>
       <nav class="site-nav" aria-label="ページ内ナビゲーション">
-        <a href="#demo" data-nav-target="demo">デモ</a>
-        <a href="#architecture" data-nav-target="architecture">仕組み</a>
-        <a href="https://ryvekt-web.pages.dev/" class="nav-external" target="_blank" rel="noopener noreferrer">RYVEKT<span class="ext-arrow" aria-hidden="true">↗</span></a>
+        <a href="#demo">デモ</a>
+        <a href="#architecture">仕組み</a>
+        <a href="https://ryvekt-web.pages.dev/">RYVEKT</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
+  <main id="top">
     <!-- Section 1: First View -->
     <section class="section section-tight-top">
       <div class="container hero-grid">
@@ -59,7 +57,7 @@
             </div>
 
             <div class="notif-box">
-              <canvas id="hero-sprite" class="pixel-canvas" width="24" height="24" role="img" aria-label="散歩のドット絵アイコン">散歩のドット絵アイコン</canvas>
+              <canvas id="hero-sprite" class="pixel-canvas" width="24" height="24" aria-label="散歩のドット絵アイコン"></canvas>
               <div>
                 <div class="notif-kicker">次の行動（1件のみ）</div>
                 <div class="notif-title mono">14:30 散歩 20分</div>
@@ -112,17 +110,12 @@
               <div class="ba-input-row"><span>睡眠トラッカー</span><span class="mono">5h40m</span></div>
             </div>
 
-            <svg class="ba-connectors" viewBox="0 0 48 190" fill="none" aria-hidden="true">
-              <path d="M0 18 H24 V95 H48" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 56 H24 V95" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 95 H48" stroke="#141615" stroke-width="1"/>
-              <path d="M0 134 H24 V95" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 172 H24 V95" stroke="#A9B0A6" stroke-width="1"/>
-            </svg>
-
-            <svg class="ba-flow-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#141615" stroke-width="1.2"/>
-              <polyline points="7,15 12,20 17,15" stroke="#141615" stroke-width="1.2" fill="none"/>
+            <svg class="ba-connectors" viewBox="0 0 64 190" fill="none" aria-hidden="true">
+              <path d="M0 18 H32 V95 H64" stroke="#BFC4BC" stroke-width="1"/>
+              <path d="M0 56 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
+              <path d="M0 95 H64" stroke="#141615" stroke-width="1"/>
+              <path d="M0 134 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
+              <path d="M0 172 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
             </svg>
 
             <div class="ba-core-box">
@@ -134,14 +127,9 @@
               </ul>
             </div>
 
-            <svg class="ba-out-arrow" viewBox="0 0 36 24" fill="none" aria-hidden="true">
-              <line x1="0" y1="12" x2="32" y2="12" stroke="#1F6B4E" stroke-width="1.5"/>
-              <polyline points="27,7 32,12 27,17" stroke="#1F6B4E" stroke-width="1.5" fill="none"/>
-            </svg>
-
-            <svg class="ba-flow-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#1F6B4E" stroke-width="1.5"/>
-              <polyline points="7,15 12,20 17,15" stroke="#1F6B4E" stroke-width="1.5" fill="none"/>
+            <svg class="ba-out-arrow" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+              <line x1="0" y1="12" x2="36" y2="12" stroke="#1F6B4E" stroke-width="1.5"/>
+              <polyline points="31,7 36,12 31,17" stroke="#1F6B4E" stroke-width="1.5" fill="none"/>
             </svg>
 
             <div class="ba-output-card">
@@ -183,17 +171,20 @@
 
           <!-- Mobile Phone/iPad Switch (shown on narrow screens for 2-device domains) -->
           <div class="mobile-device-switch" id="mobile-device-switch">
-            <div class="segmented" role="group" aria-label="表示デバイスの切り替え">
-              <button type="button" class="seg-btn active" id="mob-btn-phone" aria-pressed="true">現場のiPhone</button>
-              <button type="button" class="seg-btn" id="mob-btn-ipad" aria-pressed="false">管理画面のiPad</button>
+            <div class="segmented" role="tablist" aria-label="表示デバイスの切り替え">
+              <button type="button" class="seg-btn active" id="mob-btn-phone" role="tab" aria-selected="true" tabindex="0">現場のiPhone</button>
+              <button type="button" class="seg-btn" id="mob-btn-ipad" role="tab" aria-selected="false" tabindex="-1">管理画面のiPad</button>
             </div>
           </div>
 
-          <!-- Stage: Unified Left = iPhone / Right = iPad or Personal Context -->
+          <!-- Stage -->
           <div class="demo-stage" id="demo-stage" role="tabpanel" aria-labelledby="tab-logistics" data-mobile-view="phone">
-            <!-- Left: iPhone -->
+            <!-- Left: iPad or Personal Context Panel -->
+            <div class="device-ipad" id="demo-left-slot"></div>
+
+            <!-- Right: iPhone -->
             <div class="device-phone phone-wrap">
-              <div class="iphone-frame" id="demo-phone" aria-label="現場のiPhone画面イメージ">
+              <div class="iphone-frame" id="demo-phone">
                 <div class="iphone-notch" aria-hidden="true"></div>
                 <div class="iphone-status">
                   <span class="mono" id="phone-clock">09:30</span>
@@ -201,7 +192,7 @@
                 </div>
 
                 <div class="notif-box" id="phone-notif-box" aria-live="polite">
-                  <canvas id="demo-sprite" class="pixel-canvas" width="24" height="24" role="img" aria-label="運転中のドット絵アイコン">運転中のドット絵アイコン</canvas>
+                  <canvas id="demo-sprite" class="pixel-canvas" width="24" height="24" aria-label="運転中のドット絵アイコン"></canvas>
                   <div>
                     <div class="notif-kicker" id="phone-kicker"></div>
                     <div class="notif-title mono" id="phone-title"></div>
@@ -215,9 +206,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Right: iPad or Personal Context Panel -->
-            <div class="device-ipad" id="demo-right-slot"></div>
           </div>
 
           <!-- Legend -->
@@ -229,11 +217,11 @@
           </div>
           <div class="demo-links">
             <span class="demo-links-label">実際に動くデモ</span>
-            <a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener noreferrer">life-agent（個人）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Floor OS（飲食）<span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）↗</a>
+            <a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener noreferrer">life-agent（個人）↗</a>
+            <a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Floor OS（飲食）↗</a>
           </div>
-          <p class="demo-footnote">※デモ内の時刻・数値・走行時間・施設空き状況は動作イメージ用の仮設定です。実際の運用閾値はPoCで検証のうえ調整します。</p>
+          <p class="demo-footnote">※デモ内の時刻・走行時間・施設空き状況は動作イメージ用の仮データです。「◯」の閾値はPoCで根拠を取得した後に確定します。</p>
         </div>
       </div>
     </section>
@@ -245,8 +233,7 @@
         <p class="section-lead">物流でもスポーツでも個人でも、やっている計算の構造は同じです。入力とルールを差し替えるだけで別の現場に載ります。</p>
 
         <div class="arch-diagram">
-          <!-- Desktop Horizontal Diagram -->
-          <svg class="arch-svg-desktop" viewBox="0 0 880 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StateからPlannerを経てActionを出す構造図。制約を満たせなければ再計画ループし、締切超過時は自動変更せず警告を出す。">
+          <svg viewBox="0 0 880 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StateからPlannerを経てActionを出す構造図。制約を満たせなければ再計画ループし、締切超過時は自動変更せず警告を出す。">
             <!-- State box -->
             <rect x="1" y="24" width="210" height="72" rx="4" fill="#FFFFFF" stroke="#141615" stroke-width="1"/>
             <text x="16" y="48" fill="#5C635F" font-family="IBM Plex Mono, monospace" font-size="11">01</text>
@@ -279,53 +266,11 @@
             <text x="644" y="59" fill="#141615" font-family="IBM Plex Sans JP, sans-serif" font-size="12">「◯時に◯◯」を理由つきで1件通知</text>
 
             <!-- Warning branch -->
-            <path d="M545 80 H585 V112 H628" stroke="#A8401F" stroke-width="1"/>
-            <polyline points="622,107 628,112 622,117" stroke="#A8401F" stroke-width="1" fill="none"/>
-            <rect x="629" y="92" width="250" height="42" rx="4" fill="#F9ECE7" stroke="#A8401F" stroke-width="1"/>
-            <text x="644" y="117" fill="#A8401F" font-family="IBM Plex Sans JP, sans-serif" font-size="12" font-weight="500">締切超過時：計画は変えず警告のみ</text>
+            <path d="M545 80 H585 V112 H628" stroke="#B84A27" stroke-width="1"/>
+            <polyline points="622,107 628,112 622,117" stroke="#B84A27" stroke-width="1" fill="none"/>
+            <rect x="629" y="92" width="250" height="42" rx="4" fill="#F9ECE7" stroke="#B84A27" stroke-width="1"/>
+            <text x="644" y="117" fill="#B84A27" font-family="IBM Plex Sans JP, sans-serif" font-size="12" font-weight="500">締切超過時：計画は変えず警告のみ</text>
           </svg>
-
-          <!-- Mobile Vertical Flow Diagram (shown <= 640px) -->
-          <div class="arch-flow-mobile" aria-label="StateからPlannerを経てActionを出す縦型フロー図">
-            <div class="arch-node">
-              <div class="arch-node-head">
-                <span class="arch-node-num mono">01</span>
-                <span class="arch-node-title">State</span>
-              </div>
-              <p class="arch-node-desc">固定予定・体の状態・環境</p>
-            </div>
-
-            <svg class="arch-mobile-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#141615" stroke-width="1.2"/>
-              <polyline points="7,15 12,20 17,15" stroke="#141615" stroke-width="1.2" fill="none"/>
-            </svg>
-
-            <div class="arch-node">
-              <div class="arch-node-head">
-                <span class="arch-node-num mono">02</span>
-                <span class="arch-node-title">Planner</span>
-              </div>
-              <p class="arch-node-desc">ルール・閾値で候補作成と制約検証</p>
-              <div class="arch-loop-note">↻ 再計画ループ：制約を満たせなければ再計画</div>
-            </div>
-
-            <svg class="arch-mobile-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#1F6B4E" stroke-width="1.4"/>
-              <polyline points="7,15 12,20 17,15" stroke="#1F6B4E" stroke-width="1.4" fill="none"/>
-            </svg>
-
-            <div class="arch-node is-action">
-              <div class="arch-node-head">
-                <span class="arch-node-num mono">03</span>
-                <span class="arch-node-title">Action</span>
-              </div>
-              <p class="arch-node-desc">「◯時に◯◯」を理由つきで1件通知</p>
-            </div>
-
-            <div class="arch-node is-warn">
-              <p class="arch-node-desc">分岐（締切超過時）：計画は変えず警告のみ</p>
-            </div>
-          </div>
         </div>
 
         <div class="ruled-list">
@@ -353,31 +298,14 @@
         </div>
       </div>
     </section>
-
-    <!-- Section 5: End-of-page CTA -->
-    <section class="section cta-section" aria-labelledby="cta-heading">
-      <div class="container">
-        <div class="cta-box">
-          <div class="cta-box-copy">
-            <h2 class="cta-box-title" id="cta-heading">実際に動くデモを試す・PoCをご相談ください</h2>
-            <p class="cta-box-desc">物流向けの「RestPilot v2」や個人向けの「life-agent」はブラウザからそのまま操作できます。業務・チームへの導入やPoCのご相談も受け付けています。</p>
-          </div>
-          <div class="cta-actions">
-            <a href="https://ryvekt-web.pages.dev/#contact" class="cta-btn" target="_blank" rel="noopener noreferrer">PoC・お問い合わせ<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://restpilot-v2-3x3.pages.dev/" class="cta-btn-secondary" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://ryvekt.github.io/life-agent/" class="cta-btn-secondary" target="_blank" rel="noopener noreferrer">life-agent（個人）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="mono">LIFE OS by RYVEKT</div>
       <div class="footer-links">
-        <a href="https://ryvekt-web.pages.dev/" target="_blank" rel="noopener noreferrer">RYVEKT<span class="ext-arrow" aria-hidden="true">↗</span></a>
-        <a href="https://ryvekt-web.pages.dev/#contact" target="_blank" rel="noopener noreferrer">お問い合わせ<span class="ext-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://ryvekt-web.pages.dev/">RYVEKT</a>
+        <a href="https://ryvekt-web.pages.dev/#contact">お問い合わせ</a>
       </div>
     </div>
   </footer>

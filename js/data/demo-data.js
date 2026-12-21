@@ -26,9 +26,9 @@ export const DEMO_DATA = {
           isWarn: false,
           headers: ["車両", "ルート", "連続運転", "状態"],
           rows: [
-            { cells: ["1号車", "東京 → 岐阜羽島IC", "0分 / 300分"], badge: { text: "仮候補あり", kind: "action" }, selected: true },
-            { cells: ["2号車", "横浜 → 名古屋港", "110分 / 300分"], badge: { text: "運行中", kind: "" } },
-            { cells: ["3号車", "品川 → 浜松IC", "185分 / 300分"], badge: { text: "休憩調整中", kind: "" } },
+            ["1号車（選択中）", "東京 → 岐阜羽島IC", "0分 / 300分", { text: "仮候補あり", kind: "action" }],
+            ["2号車", "横浜 → 名古屋港", "110分 / 300分", { text: "運行中", kind: "" }],
+            ["3号車", "品川 → 浜松IC", "185分 / 300分", { text: "休憩調整中", kind: "" }],
           ],
           railTitle: "1号車 運行バー（上限300分）",
           railBlocks: [
@@ -61,9 +61,9 @@ export const DEMO_DATA = {
           isWarn: false,
           headers: ["車両", "ルート", "連続運転", "状態"],
           rows: [
-            { cells: ["1号車", "東京 → 岐阜羽島IC", "220分 / 300分"], badge: { text: "13:30 休憩提案", kind: "action" }, selected: true },
-            { cells: ["2号車", "横浜 → 名古屋港", "45分 / 300分"], badge: { text: "休憩完了", kind: "" } },
-            { cells: ["3号車", "品川 → 浜松IC", "140分 / 300分"], badge: { text: "運行中", kind: "" } },
+            ["1号車（選択中）", "東京 → 岐阜羽島IC", "220分 / 300分", { text: "13:30 休憩提案", kind: "action" }],
+            ["2号車", "横浜 → 名古屋港", "45分 / 300分", { text: "休憩完了", kind: "" }],
+            ["3号車", "品川 → 浜松IC", "140分 / 300分", { text: "運行中", kind: "" }],
           ],
           railTitle: "1号車 運行バー（現在 13:10）",
           railBlocks: [
@@ -96,9 +96,9 @@ export const DEMO_DATA = {
           isWarn: true,
           headers: ["車両", "ルート", "予測遅延", "状態"],
           rows: [
-            { cells: ["1号車", "東京 → 岐阜羽島IC", "+12分見込み"], badge: { text: "締切警告", kind: "warn" }, selected: true },
-            { cells: ["2号車", "横浜 → 名古屋港", "定刻通り"], badge: { text: "運行中", kind: "" } },
-            { cells: ["3号車", "品川 → 浜松IC", "定刻通り"], badge: { text: "到着済み", kind: "" } },
+            ["1号車（選択中）", "東京 → 岐阜羽島IC", "+12分見込み", { text: "締切警告", kind: "warn" }],
+            ["2号車", "横浜 → 名古屋港", "定刻通り", { text: "運行中", kind: "" }],
+            ["3号車", "品川 → 浜松IC", "定刻通り", { text: "到着済み", kind: "" }],
           ],
           railTitle: "1号車 運行バー（現在 15:40）",
           railBlocks: [
@@ -139,15 +139,15 @@ export const DEMO_DATA = {
           isWarn: false,
           headers: ["選手", "翌朝固定予定", "配信中の提案", "状態"],
           rows: [
-            { cells: ["選手A", "09:00 全体練習", "22:30 就寝目安"], badge: { text: "通知済み", kind: "action" }, selected: true },
-            { cells: ["選手B", "09:00 全体練習", "22:00 就寝目安"], badge: { text: "通知済み", kind: "action" } },
-            { cells: ["選手C", "09:00 全体練習", "夕食記録待ち"], badge: { text: "確認中", kind: "" } },
+            ["選手A（選択中）", "09:00 全体練習", "22:30 就寝目安", { text: "通知済み", kind: "action" }],
+            ["選手B", "09:00 全体練習", "22:00 就寝目安", { text: "通知済み", kind: "action" }],
+            ["選手C", "09:00 全体練習", "夕食記録待ち", { text: "確認中", kind: "" }],
           ],
           railTitle: "選手A 前日〜当日バー",
           railBlocks: [
             { time: "19:30", text: "夕食記録", kind: "logged" },
             { time: "22:30", text: "就寝目安", kind: "proposed" },
-            { time: "翌07:15", text: "朝食枠", kind: "proposed" },
+            { time: "翌◯時", text: "朝食枠", kind: "proposed" },
             { time: "翌09:00", text: "全体練習", kind: "fixed" },
           ],
         },
@@ -159,11 +159,11 @@ export const DEMO_DATA = {
         sprite: "meal_sleep",
         isWarn: false,
         kicker: "次の行動（1件のみ）",
-        title: "07:15までに朝食",
-        reason: "09:00の練習開始から約2時間前を基準に逆算",
+        title: "朝食は◯時までに",
+        reason: "09:00の練習開始から◯時間前を基準に逆算",
         timeline: [
           { time: "06:15", text: "起床・睡眠（記録済み）", kind: "logged" },
-          { time: "07:15", text: "朝食完了目安（LIFE OS提案）", kind: "proposed" },
+          { time: "◯時", text: "朝食完了目安（LIFE OS提案）", kind: "proposed" },
           { time: "09:00", text: "全体練習（固定）", kind: "fixed" },
         ],
         ipad: {
@@ -174,14 +174,14 @@ export const DEMO_DATA = {
           isWarn: false,
           headers: ["選手", "起床記録", "配信中の提案", "状態"],
           rows: [
-            { cells: ["選手A", "06:15 記録済み", "07:15までに朝食"], badge: { text: "提案中", kind: "action" }, selected: true },
-            { cells: ["選手B", "06:00 記録済み", "07:00までに朝食"], badge: { text: "完了記録", kind: "" } },
-            { cells: ["選手C", "06:25 記録済み", "07:15までに朝食"], badge: { text: "提案中", kind: "action" } },
+            ["選手A（選択中）", "06:15 記録済み", "朝食は◯時までに", { text: "提案中", kind: "action" }],
+            ["選手B", "06:00 記録済み", "朝食は◯時までに", { text: "完了記録", kind: "" }],
+            ["選手C", "06:25 記録済み", "朝食は◯時までに", { text: "提案中", kind: "action" }],
           ],
           railTitle: "選手A 午前スケジュール",
           railBlocks: [
             { time: "06:15", text: "起床記録", kind: "logged" },
-            { time: "07:15", text: "朝食目安", kind: "proposed" },
+            { time: "◯時", text: "朝食目安", kind: "proposed" },
             { time: "09:00", text: "全体練習", kind: "fixed" },
             { time: "14:30", text: "授業・予定", kind: "fixed" },
           ],
@@ -209,9 +209,9 @@ export const DEMO_DATA = {
           isWarn: false,
           headers: ["選手", "午前練習", "午後の提案", "状態"],
           rows: [
-            { cells: ["選手A", "完了（記録済み）", "13:30 回復・軽運動"], badge: { text: "提案中", kind: "action" }, selected: true },
-            { cells: ["選手B", "完了（記録済み）", "13:15 補食タイミング"], badge: { text: "提案中", kind: "action" } },
-            { cells: ["選手C", "完了（記録済み）", "16:30 ストレッチ"], badge: { text: "待機中", kind: "" } },
+            ["選手A（選択中）", "完了（記録済み）", "13:30 回復・軽運動", { text: "提案中", kind: "action" }],
+            ["選手B", "完了（記録済み）", "13:15 補食タイミング", { text: "提案中", kind: "action" }],
+            ["選手C", "完了（記録済み）", "16:30 ストレッチ", { text: "待機中", kind: "" }],
           ],
           railTitle: "選手A 午後スケジュール",
           railBlocks: [
@@ -238,7 +238,7 @@ export const DEMO_DATA = {
         isWarn: false,
         kicker: "次の行動（1件のみ）",
         title: "14:30 散歩 20分",
-        reason: "昼食から約2時間・次の予定（15:00）まで30分",
+        reason: "食後◯時間経過・次の予定（15:00）まで30分",
         timeline: [
           { time: "12:20", text: "昼食（記録済み）", kind: "logged" },
           { time: "14:30", text: "散歩 20分（LIFE OS提案）", kind: "proposed" },
@@ -250,7 +250,7 @@ export const DEMO_DATA = {
           kv: [
             ["読み込んだ記録", "12:20 昼食記録 ／ 昨夜睡眠 6時間10分"],
             ["動かせない予定", "15:00 オンライン会議 ／ 17:00 外部打合せ"],
-            ["逆算した理由", "昼食から約2時間のタイミングと15:00前の30分枠が一致"],
+            ["逆算した理由", "食後◯時間のタイミングと15:00前の30分枠が一致"],
           ],
           railBlocks: [
             { time: "12:20", text: "昼食記録", kind: "logged" },
@@ -267,11 +267,11 @@ export const DEMO_DATA = {
         sprite: "train",
         isWarn: false,
         kicker: "次の行動（1件のみ）",
-        title: "19:00に筋トレ 30分",
-        reason: "夕方の予定終了後・今夜の就寝予定（23:30）から逆算",
+        title: "今日の筋トレは◯時",
+        reason: "夕方の予定終了後・今夜の就寝予定から逆算",
         timeline: [
           { time: "15:00", text: "午後の会議（記録済み）", kind: "logged" },
-          { time: "19:00", text: "筋トレ 30分（LIFE OS提案）", kind: "proposed" },
+          { time: "◯時", text: "筋トレ 30分（LIFE OS提案）", kind: "proposed" },
           { time: "23:30", text: "就寝予定（固定）", kind: "fixed" },
         ],
         personalContext: {
@@ -280,12 +280,12 @@ export const DEMO_DATA = {
           kv: [
             ["読み込んだ記録", "14:30 散歩完了 ／ 今日の活動量ログ"],
             ["動かせない予定", "17:30 退勤 ／ 23:30 就寝予定"],
-            ["逆算した理由", "就寝直前の激しい運動を避け、19:00の空き枠を優先"],
+            ["逆算した理由", "就寝直前の激しい運動を避け、夕方の空き枠を優先"],
           ],
           railBlocks: [
             { time: "14:30", text: "散歩完了", kind: "logged" },
             { time: "17:30", text: "退勤（固定）", kind: "fixed" },
-            { time: "19:00", text: "筋トレ提案", kind: "proposed" },
+            { time: "◯時", text: "筋トレ提案", kind: "proposed" },
             { time: "23:30", text: "就寝予定", kind: "fixed" },
           ],
         },
@@ -297,24 +297,24 @@ export const DEMO_DATA = {
         sprite: "meal_sleep",
         isWarn: false,
         kicker: "次の行動（1件のみ）",
-        title: "21:00までに夕食",
-        reason: "明日の起床予定（07:00）と23:30の就寝枠から逆算",
+        title: "夕食は◯時までに",
+        reason: "明日の起床予定（07:00）と就寝枠から逆算",
         timeline: [
-          { time: "19:00", text: "筋トレ（記録済み）", kind: "logged" },
-          { time: "21:00", text: "夕食完了目安（LIFE OS提案）", kind: "proposed" },
+          { time: "18:30", text: "筋トレ（記録済み）", kind: "logged" },
+          { time: "◯時", text: "夕食完了目安（LIFE OS提案）", kind: "proposed" },
           { time: "翌07:00", text: "起床予定（固定）", kind: "fixed" },
         ],
         personalContext: {
           title: "翌日の予定から今夜の締切を逆算",
           sub: "「何を食べるか」ではなく「何時までに食べ終えるか」を静かに知らせます。",
           kv: [
-            ["読み込んだ記録", "19:00 筋トレ完了 ／ 今週の平均睡眠"],
+            ["読み込んだ記録", "18:30 筋トレ完了 ／ 今週の平均睡眠"],
             ["動かせない予定", "23:30 就寝目安 ／ 翌07:00 起床"],
-            ["逆算した理由", "明朝の予定から就寝枠を固定し、就寝約2.5時間前の21:00を夕食目安に逆算"],
+            ["逆算した理由", "明朝の予定から就寝枠を固定し、夕食の目安を逆算"],
           ],
           railBlocks: [
-            { time: "19:00", text: "筋トレ済", kind: "logged" },
-            { time: "21:00", text: "夕食目安", kind: "proposed" },
+            { time: "18:30", text: "筋トレ済", kind: "logged" },
+            { time: "◯時", text: "夕食目安", kind: "proposed" },
             { time: "23:30", text: "就寝枠", kind: "fixed" },
             { time: "翌07:00", text: "起床（固定）", kind: "fixed" },
           ],
