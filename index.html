@@ -14,158 +14,229 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/tokens.css?v=20261221-2">
-  <link rel="stylesheet" href="styles/base.css?v=20261221-2">
-  <link rel="stylesheet" href="styles/layout.css?v=20261221-2">
-  <link rel="stylesheet" href="styles/components.css?v=20261221-2">
-  <link rel="stylesheet" href="styles/sections.css?v=20261221-2">
-  <link rel="stylesheet" href="styles/responsive.css?v=20261221-2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css?v=20261221-3">
+  <link rel="stylesheet" href="styles/base.css?v=20261221-3">
+  <link rel="stylesheet" href="styles/layout.css?v=20261221-3">
+  <link rel="stylesheet" href="styles/components.css?v=20261221-3">
+  <link rel="stylesheet" href="styles/sections.css?v=20261221-3">
+  <link rel="stylesheet" href="styles/responsive.css?v=20261221-3">
 </head>
 <body id="top">
   <a href="#main" class="skip-link">本文へ移動</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span>LIFE OS</span>
-        <span class="brand-sub">by RYVEKT</span>
+      <a href="#top" class="brand" aria-label="LIFE OS トップ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <rect x="1" y="1" width="22" height="22" stroke="currentColor" stroke-width="1.75"/>
+            <rect x="6" y="6" width="4.5" height="12" fill="currentColor"/>
+            <rect x="13" y="6" width="5" height="5" fill="#0055FF"/>
+            <rect x="13" y="13" width="5" height="5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="brand-name">LIFE OS</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">RYVEKT</span>
       </a>
+
       <nav class="site-nav" aria-label="ページ内ナビゲーション">
-        <a href="#demo" data-nav-target="demo">デモ</a>
-        <a href="#architecture" data-nav-target="architecture">仕組み</a>
-        <a href="https://ryvekt-web.pages.dev/" class="nav-external" target="_blank" rel="noopener noreferrer">RYVEKT<span class="ext-arrow" aria-hidden="true">↗</span></a>
+        <a href="#why" data-nav-target="why">Overview</a>
+        <a href="#demo" data-nav-target="demo">Demo</a>
+        <a href="#architecture" data-nav-target="architecture">Architecture</a>
+        <a href="https://ryvekt-web.pages.dev/" class="nav-external" target="_blank" rel="noopener noreferrer">RYVEKT<span class="ext-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
       </nav>
+
+      <button
+        type="button"
+        id="btn-mobile-menu"
+        class="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        aria-label="メニューを開閉"
+      >
+        <span id="menu-line-1"></span>
+        <span id="menu-line-2"></span>
+      </button>
     </div>
+
+    <nav id="mobile-menu-panel" class="mobile-menu-panel" aria-label="モバイルナビゲーション" hidden>
+      <a href="#why"><span>Overview</span><span class="mobile-menu-arrow" aria-hidden="true">&#x2192;</span></a>
+      <a href="#demo"><span>Demo</span><span class="mobile-menu-arrow" aria-hidden="true">&#x2192;</span></a>
+      <a href="#architecture"><span>Architecture</span><span class="mobile-menu-arrow" aria-hidden="true">&#x2192;</span></a>
+      <a href="https://ryvekt-web.pages.dev/" target="_blank" rel="noopener noreferrer"><span>RYVEKT Web</span><span class="mobile-menu-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+    </nav>
   </header>
 
+  <div id="pxbar" class="pxbar-rail" aria-hidden="true">
+    <span class="pxbar-cap pxbar-cap-top"></span>
+    <span class="pxbar-track"></span>
+    <span id="pxbar-fill" class="pxbar-fill"></span>
+    <span class="pxbar-cap pxbar-cap-bottom"></span>
+    <span id="pxbar-head" class="pxbar-head"></span>
+    <span id="pxbar-pct" class="pxbar-pct">0%</span>
+  </div>
+
   <main id="main" tabindex="-1">
-    <!-- Section 1: First View -->
+    <!-- 00 / HERO -->
     <section class="section section-tight-top">
       <div class="container hero-grid">
         <div>
+          <div class="hero-eyebrow">
+            <span class="accent-dot" aria-hidden="true"></span>
+            <span class="micro-label">LIFE OS — BY RYVEKT</span>
+          </div>
           <h1 class="hero-title"><span class="nw">予定と体調から、</span><span class="nw">次にやることを</span><span class="nw">一つだけ決める。</span></h1>
-          <p class="hero-body">食事や睡眠の記録とカレンダーの予定をまとめて読み取り、「今から何を何時にやるか」を1件だけ通知します。記録を振り返るアプリではなく、次の行動を逆算する健康タイミングエンジンです。</p>
-          <a href="#demo" class="cta-btn">デモで1日を試す</a>
+          <p class="hero-body jp-body">食事や睡眠の記録とカレンダーの予定をまとめて読み取り、「今から何を何時にやるか」を1件だけ通知します。記録を振り返るアプリではなく、次の行動を逆算する健康タイミングエンジンです。</p>
+          <div class="hero-cta-row">
+            <a href="#demo" class="cta-btn">
+              <span>デモで1日を試す</span>
+              <span class="mono" aria-hidden="true">&#x2193;&#xFE0E;</span>
+            </a>
+            <a href="#architecture" class="cta-btn-secondary">
+              <span>仕組みを見る</span>
+              <span class="mono" aria-hidden="true">&#x2193;&#xFE0E;</span>
+            </a>
+          </div>
           <p class="hero-note">休憩プランナー「RestPilot」を土台に、物流・スポーツチーム・個人向けのアプリを同じエンジンの上に載せています。</p>
         </div>
 
         <div class="phone-wrap">
-          <div class="iphone-frame" aria-label="iPhoneの通知イメージ">
-            <div class="iphone-notch" aria-hidden="true"></div>
-            <div class="iphone-status">
-              <span class="mono">14:30</span>
-              <span class="now-badge mono"><span class="now-dot" aria-hidden="true"></span>NOW</span>
+          <div class="iphone-frame" aria-label="LIFE OSの通知イメージ">
+            <div class="specimen-bar">
+              <div class="specimen-bar-left">
+                <span class="now-dot" aria-hidden="true"></span>
+                <span class="micro-label">NEXT ACTION SPECIMEN</span>
+              </div>
+              <span class="mono" style="font-size: 12.5px; color: var(--ink-muted);">14:30</span>
             </div>
 
-            <div class="notif-box">
-              <canvas id="hero-sprite" class="pixel-canvas" width="24" height="24" role="img" aria-label="散歩のドット絵アイコン">散歩のドット絵アイコン</canvas>
-              <div>
-                <div class="notif-kicker">次の行動（1件のみ）</div>
-                <div class="notif-title mono">14:30 散歩 20分</div>
-                <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">次の予定まで30分</span></div>
+            <div class="iphone-body">
+              <div class="notif-box">
+                <canvas id="hero-sprite" class="pixel-canvas" width="24" height="24" role="img" aria-label="散歩のドット絵アイコン">散歩のドット絵アイコン</canvas>
+                <div>
+                  <div class="notif-kicker">次の行動（1件のみ）</div>
+                  <div class="notif-title mono">14:30 散歩 20分</div>
+                  <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">次の予定まで30分</span></div>
+                </div>
+              </div>
+
+              <div class="mini-timeline">
+                <div class="mini-timeline-label">TODAY'S TIMELINE</div>
+                <div class="tl-item logged">
+                  <span class="tl-time mono">12:20</span>
+                  <span>昼食（記録済み）</span>
+                </div>
+                <div class="tl-item proposed">
+                  <span class="tl-time mono">14:30</span>
+                  <span>散歩 20分（LIFE OS提案）</span>
+                </div>
+                <div class="tl-item fixed">
+                  <span class="tl-time mono">15:00</span>
+                  <span>定例ミーティング（固定）</span>
+                </div>
+                <div class="tl-item fixed">
+                  <span class="tl-time mono">18:00</span>
+                  <span>移動・予定（固定）</span>
+                </div>
               </div>
             </div>
 
-            <div class="mini-timeline">
-              <div class="mini-timeline-label">今日の時間軸</div>
-              <div class="tl-item logged">
-                <span class="tl-time mono">12:20</span>
-                <span>昼食（記録済み）</span>
-              </div>
-              <div class="tl-item proposed">
-                <span class="tl-time mono">14:30</span>
-                <span>散歩 20分（LIFE OS提案）</span>
-              </div>
-              <div class="tl-item fixed">
-                <span class="tl-time mono">15:00</span>
-                <span>定例ミーティング（固定）</span>
-              </div>
-              <div class="tl-item fixed">
-                <span class="tl-time mono">18:00</span>
-                <span>移動・予定（固定）</span>
-              </div>
+            <div class="hero-specimen-foot">
+              <span>SINGLE ACTION · REASONED</span>
+              <span>SAMPLE DATA</span>
             </div>
           </div>
-          <p class="hero-note">※画面内の時刻や数値は動作イメージ用の仮データです</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Problem & Integration -->
-    <section class="section" id="why">
+    <!-- 01 / PROBLEM & INTEGRATION -->
+    <section class="section section-alt" id="why">
       <div class="container">
+        <div class="section-label">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span>01 / OVERVIEW</span>
+        </div>
         <h2 class="section-title"><span class="nw">記録アプリは増えたけれど、</span><span class="nw">次の1時間を決めてくれる</span><span class="nw">ものがない。</span></h2>
-        <p class="section-lead">スマートウォッチも食事アプリも過去の数字は教えてくれます。ただ実際の1日には、配送の締切や朝9時の練習のように動かせない予定が入っています。<span class="nw">LIFE OS</span>はバラバラなアプリのデータと動かせない予定を同じ時間軸に並べ、動かせる行動のタイミングを逆算します。</p>
+        <p class="section-lead jp-body">スマートウォッチも食事アプリも過去の数字は教えてくれます。ただ実際の1日には、配送の締切や朝9時の練習のように動かせない予定が入っています。<span class="nw">LIFE OS</span>はバラバラなアプリのデータと動かせない予定を同じ時間軸に並べ、動かせる行動のタイミングを逆算します。</p>
 
         <div class="ba-panel">
           <div class="ba-controls">
             <span class="ba-caption">5つの入力を1本の時間軸に集約し、次の行動を1件だけ出す</span>
+            <span class="micro-label" style="color: var(--ink-muted);">TIMELINE SYNTHESIS</span>
           </div>
 
-          <div class="ba-after-layout">
-            <div class="ba-inputs">
-              <div class="ba-input-row"><span>スマートウォッチ</span><span class="mono">活動・歩数</span></div>
-              <div class="ba-input-row"><span>スマホ万歩計</span><span class="mono">重複整理</span></div>
-              <div class="ba-input-row"><span>カレンダー</span><span class="mono">固定予定</span></div>
-              <div class="ba-input-row"><span>食事管理アプリ</span><span class="mono">12:20 昼食</span></div>
-              <div class="ba-input-row"><span>睡眠トラッカー</span><span class="mono">5h40m</span></div>
-            </div>
+          <div class="ba-stage specimen-grid">
+            <div class="ba-after-layout">
+              <div class="ba-inputs">
+                <div class="ba-input-row"><span>スマートウォッチ</span><span class="mono">活動・歩数</span></div>
+                <div class="ba-input-row"><span>スマホ万歩計</span><span class="mono">重複整理</span></div>
+                <div class="ba-input-row"><span>カレンダー</span><span class="mono">固定予定</span></div>
+                <div class="ba-input-row"><span>食事管理アプリ</span><span class="mono">12:20 昼食</span></div>
+                <div class="ba-input-row"><span>睡眠トラッカー</span><span class="mono">5h40m</span></div>
+              </div>
 
-            <svg class="ba-connectors" width="44" height="204" viewBox="0 0 44 204" fill="none" aria-hidden="true">
-              <path d="M0 19 H22 V102 H44" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 60 H22 V102" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 102 H44" stroke="#141615" stroke-width="1"/>
-              <path d="M0 144 H22 V102" stroke="#A9B0A6" stroke-width="1"/>
-              <path d="M0 185 H22 V102" stroke="#A9B0A6" stroke-width="1"/>
-            </svg>
+              <svg class="ba-connectors" width="44" height="204" viewBox="0 0 44 204" fill="none" aria-hidden="true">
+                <path d="M0 19 H22 V102 H44" stroke="#A1A1AA" stroke-width="1"/>
+                <path d="M0 60 H22 V102" stroke="#A1A1AA" stroke-width="1"/>
+                <path d="M0 102 H44" stroke="#09090B" stroke-width="1.2"/>
+                <path d="M0 144 H22 V102" stroke="#A1A1AA" stroke-width="1"/>
+                <path d="M0 185 H22 V102" stroke="#A1A1AA" stroke-width="1"/>
+              </svg>
 
-            <svg class="ba-flow-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#141615" stroke-width="1.2"/>
-              <polyline points="7,15 12,20 17,15" stroke="#141615" stroke-width="1.2" fill="none"/>
-            </svg>
+              <svg class="ba-flow-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <line x1="12" y1="2" x2="12" y2="20" stroke="#09090B" stroke-width="1.2"/>
+                <polyline points="7,15 12,20 17,15" stroke="#09090B" stroke-width="1.2" fill="none"/>
+              </svg>
 
-            <div class="ba-core-box">
-              <div class="ba-core-title">LIFE OS Core（1本の時間軸）</div>
-              <ul class="ba-core-list">
-                <li>重複した歩数データを統合し、いまの体の状態を整理</li>
-                <li>15:00の固定予定を動かせない制約としてロック</li>
-                <li>空いた30分枠に収まる候補から1件だけ逆算</li>
-              </ul>
-            </div>
+              <div class="ba-core-box">
+                <div class="ba-core-title">LIFE OS Core（1本の時間軸）</div>
+                <ul class="ba-core-list">
+                  <li>重複した歩数データを統合し、いまの体の状態を整理</li>
+                  <li>15:00の固定予定を動かせない制約としてロック</li>
+                  <li>空いた30分枠に収まる候補から1件だけ逆算</li>
+                </ul>
+              </div>
 
-            <svg class="ba-out-arrow" width="36" height="24" viewBox="0 0 36 24" fill="none" aria-hidden="true">
-              <line x1="0" y1="12" x2="32" y2="12" stroke="#1F6B4E" stroke-width="1.5"/>
-              <polyline points="27,7 32,12 27,17" stroke="#1F6B4E" stroke-width="1.5" fill="none"/>
-            </svg>
+              <svg class="ba-out-arrow" width="36" height="24" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                <line x1="0" y1="12" x2="32" y2="12" stroke="#0055FF" stroke-width="1.5"/>
+                <polyline points="27,7 32,12 27,17" stroke="#0055FF" stroke-width="1.5" fill="none"/>
+              </svg>
 
-            <svg class="ba-flow-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#1F6B4E" stroke-width="1.5"/>
-              <polyline points="7,15 12,20 17,15" stroke="#1F6B4E" stroke-width="1.5" fill="none"/>
-            </svg>
+              <svg class="ba-flow-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <line x1="12" y1="2" x2="12" y2="20" stroke="#0055FF" stroke-width="1.5"/>
+                <polyline points="7,15 12,20 17,15" stroke="#0055FF" stroke-width="1.5" fill="none"/>
+              </svg>
 
-            <div class="ba-output-card">
-              <div class="notif-kicker">出力は1件だけ</div>
-              <div class="notif-title mono">14:30 散歩 20分</div>
-              <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">15:00の予定まで30分</span></div>
+              <div class="ba-output-card">
+                <div class="notif-kicker">出力は1件だけ</div>
+                <div class="notif-title mono">14:30 散歩 20分</div>
+                <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">15:00の予定まで30分</span></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Interactive Demo (Main Showcase) -->
+    <!-- 02 / INTERACTIVE DEMO -->
     <section class="section" id="demo">
       <div class="container">
+        <div class="section-label">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span>02 / INTERACTIVE DEMO</span>
+        </div>
         <h2 class="section-title"><span class="nw">同じエンジンの上に、</span><span class="nw">用途別のアプリを載せる。</span></h2>
-        <p class="section-lead">領域タブと時刻を切り替えると、デバイス画面の通知と1日のタイムラインが組み替わります。</p>
+        <p class="section-lead jp-body">領域タブと時刻を切り替えると、デバイス画面の通知と1日のタイムラインが組み替わります。</p>
 
         <div class="demo-shell">
           <!-- Domain Tabs -->
           <div class="demo-tabs" role="tablist" aria-label="用途領域の選択">
             <button type="button" id="tab-logistics" class="domain-tab active" data-domain="logistics" role="tab" aria-selected="true" aria-controls="demo-stage" tabindex="0">
               <span>物流・タクシー（RestPilot）</span>
-              <span class="tab-pill">実装中</span>
+              <span class="tab-pill">LIVE</span>
             </button>
             <button type="button" id="tab-sports" class="domain-tab" data-domain="sports" role="tab" aria-selected="false" aria-controls="demo-stage" tabindex="-1">
               <span>スポーツチーム</span>
@@ -175,114 +246,121 @@
             </button>
           </div>
 
-          <!-- Time Preset Switcher -->
-          <div class="time-bar">
-            <span class="time-bar-label">時刻・状況を切り替える：</span>
-            <div id="time-buttons" class="time-buttons"></div>
-          </div>
-
-          <!-- Mobile Phone/iPad Switch (shown on narrow screens for 2-device domains) -->
-          <div class="mobile-device-switch" id="mobile-device-switch">
-            <div class="segmented" role="group" aria-label="表示デバイスの切り替え">
-              <button type="button" class="seg-btn active" id="mob-btn-phone" aria-pressed="true">現場のiPhone</button>
-              <button type="button" class="seg-btn" id="mob-btn-ipad" aria-pressed="false">管理画面のiPad</button>
+          <div class="demo-body">
+            <!-- Time Preset Switcher -->
+            <div class="time-bar">
+              <span class="time-bar-label">時刻・状況を切り替える：</span>
+              <div id="time-buttons" class="time-buttons"></div>
             </div>
-          </div>
 
-          <!-- Stage: Unified Left = iPhone / Right = iPad or Personal Context -->
-          <div class="demo-stage" id="demo-stage" role="tabpanel" aria-labelledby="tab-logistics" data-mobile-view="phone">
-            <!-- Left: iPhone -->
-            <div class="device-phone phone-wrap">
-              <div class="iphone-frame" id="demo-phone" aria-label="現場のiPhone画面イメージ">
-                <div class="iphone-notch" aria-hidden="true"></div>
-                <div class="iphone-status">
-                  <span class="mono" id="phone-clock">09:30</span>
-                  <span class="now-badge mono"><span class="now-dot" id="phone-dot" aria-hidden="true"></span><span id="phone-role">ドライバー</span></span>
-                </div>
-
-                <div class="notif-box" id="phone-notif-box" aria-live="polite">
-                  <canvas id="demo-sprite" class="pixel-canvas" width="24" height="24" role="img" aria-label="運転中のドット絵アイコン">運転中のドット絵アイコン</canvas>
-                  <div>
-                    <div class="notif-kicker" id="phone-kicker"></div>
-                    <div class="notif-title mono" id="phone-title"></div>
-                    <div class="notif-reason" id="phone-reason"></div>
-                  </div>
-                </div>
-
-                <div class="mini-timeline">
-                  <div class="mini-timeline-label" id="phone-tl-label">タイムライン</div>
-                  <div id="phone-timeline" class="phone-timeline-list"></div>
-                </div>
+            <!-- Mobile Phone/iPad Switch (shown on narrow screens for 2-device domains) -->
+            <div class="mobile-device-switch" id="mobile-device-switch">
+              <div class="segmented" role="group" aria-label="表示デバイスの切り替え">
+                <button type="button" class="seg-btn active" id="mob-btn-phone" aria-pressed="true">現場のiPhone</button>
+                <button type="button" class="seg-btn" id="mob-btn-ipad" aria-pressed="false">管理画面のiPad</button>
               </div>
             </div>
 
-            <!-- Right: iPad or Personal Context Panel -->
-            <div class="device-ipad" id="demo-left-slot"></div>
-          </div>
+            <!-- Stage: Unified Left = iPhone / Right = iPad or Personal Context -->
+            <div class="demo-stage" id="demo-stage" role="tabpanel" aria-labelledby="tab-logistics" data-mobile-view="phone">
+              <!-- Left: iPhone -->
+              <div class="device-phone phone-wrap">
+                <div class="iphone-frame" id="demo-phone" aria-label="現場のiPhone画面イメージ">
+                  <div class="iphone-status">
+                    <span class="mono" id="phone-clock">09:30</span>
+                    <span class="now-badge mono"><span class="now-dot" id="phone-dot" aria-hidden="true"></span><span id="phone-role">ドライバー</span></span>
+                  </div>
 
-          <!-- Legend -->
-          <div class="demo-legend" aria-label="タイムラインの色凡例">
-            <span class="legend-item"><span class="swatch fixed"></span>動かせない予定</span>
-            <span class="legend-item"><span class="swatch logged"></span>記録済み</span>
-            <span class="legend-item"><span class="swatch proposed"></span>LIFE OSの提案</span>
-            <span class="legend-item"><span class="swatch warn"></span>締切警告（自動変更しない）</span>
+                  <div class="iphone-body">
+                    <div class="notif-box" id="phone-notif-box" aria-live="polite">
+                      <canvas id="demo-sprite" class="pixel-canvas" width="24" height="24" role="img" aria-label="運転中のドット絵アイコン">運転中のドット絵アイコン</canvas>
+                      <div>
+                        <div class="notif-kicker" id="phone-kicker"></div>
+                        <div class="notif-title mono" id="phone-title"></div>
+                        <div class="notif-reason" id="phone-reason"></div>
+                      </div>
+                    </div>
+
+                    <div class="mini-timeline">
+                      <div class="mini-timeline-label" id="phone-tl-label">タイムライン</div>
+                      <div id="phone-timeline" class="phone-timeline-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: iPad or Personal Context Panel -->
+              <div class="device-ipad" id="demo-left-slot"></div>
+            </div>
+
+            <!-- Legend -->
+            <div class="demo-legend" aria-label="タイムラインの色凡例">
+              <span class="legend-item"><span class="swatch fixed"></span>動かせない予定</span>
+              <span class="legend-item"><span class="swatch logged"></span>記録済み</span>
+              <span class="legend-item"><span class="swatch proposed"></span>LIFE OSの提案</span>
+              <span class="legend-item"><span class="swatch warn"></span>締切警告（自動変更しない）</span>
+            </div>
+            <div class="demo-links">
+              <span class="demo-links-label">LIVE DEMOS</span>
+              <a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）<span class="ext-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+              <a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener noreferrer">life-agent（個人）<span class="ext-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+              <a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Floor OS（飲食）<span class="ext-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+            </div>
+            <p class="demo-footnote">※デモ内の時刻・数値・走行時間・施設空き状況は動作イメージ用の仮設定です。実際の運用閾値はPoCで検証のうえ調整します。</p>
           </div>
-          <div class="demo-links">
-            <span class="demo-links-label">実際に動くデモ</span>
-            <a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener noreferrer">life-agent（個人）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Floor OS（飲食）<span class="ext-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <p class="demo-footnote">※デモ内の時刻・数値・走行時間・施設空き状況は動作イメージ用の仮設定です。実際の運用閾値はPoCで検証のうえ調整します。</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Engine Architecture -->
-    <section class="section" id="architecture">
+    <!-- 03 / ARCHITECTURE -->
+    <section class="section section-alt" id="architecture">
       <div class="container">
+        <div class="section-label">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span>03 / ARCHITECTURE</span>
+        </div>
         <h2 class="section-title"><span class="nw">裏側の仕組み：</span><span class="nw">State → Planner → Action</span></h2>
-        <p class="section-lead">物流でもスポーツでも個人でも、やっている計算の構造は同じです。入力とルールを差し替えるだけで別の現場に載ります。</p>
+        <p class="section-lead jp-body">物流でもスポーツでも個人でも、やっている計算の構造は同じです。入力とルールを差し替えるだけで別の現場に載ります。</p>
 
-        <div class="arch-diagram">
+        <div class="arch-diagram specimen-grid">
           <!-- Desktop Horizontal Diagram -->
           <svg class="arch-svg-desktop" width="920" height="176" viewBox="0 0 920 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StateからPlannerを経てActionを出す構造図。制約を満たせなければ再計画ループし、締切超過時は自動変更せず警告を出す。">
             <!-- State box -->
-            <rect x="1" y="24" width="224" height="80" rx="4" fill="#FFFFFF" stroke="#141615" stroke-width="1"/>
-            <text x="16" y="50" fill="#4D5450" font-family="IBM Plex Mono, monospace" font-size="13">01</text>
-            <text x="40" y="50" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600">State</text>
-            <text x="16" y="80" fill="#4D5450" font-family="IBM Plex Sans JP, sans-serif" font-size="14">固定予定・体の状態・環境</text>
+            <rect x="1" y="24" width="224" height="80" rx="6" fill="#FFFFFF" stroke="#09090B" stroke-width="1"/>
+            <text x="16" y="50" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="12.5">01</text>
+            <text x="40" y="50" fill="#09090B" font-family="Inter, sans-serif" font-size="17" font-weight="600">State</text>
+            <text x="16" y="80" fill="#52525B" font-family="Noto Sans JP, sans-serif" font-size="13.5">固定予定・体の状態・環境</text>
 
             <!-- Arrow State -> Planner -->
-            <line x1="225" y1="64" x2="294" y2="64" stroke="#141615" stroke-width="1.2"/>
-            <polyline points="288,59 294,64 288,69" stroke="#141615" stroke-width="1.2" fill="none"/>
+            <line x1="225" y1="64" x2="294" y2="64" stroke="#09090B" stroke-width="1.2"/>
+            <polyline points="288,59 294,64 288,69" stroke="#09090B" stroke-width="1.2" fill="none"/>
 
             <!-- Planner box -->
-            <rect x="295" y="24" width="276" height="80" rx="4" fill="#FFFFFF" stroke="#141615" stroke-width="1"/>
-            <text x="310" y="50" fill="#4D5450" font-family="IBM Plex Mono, monospace" font-size="13">02</text>
-            <text x="334" y="50" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600">Planner</text>
-            <text x="310" y="80" fill="#4D5450" font-family="IBM Plex Sans JP, sans-serif" font-size="14">ルール・閾値で候補作成と制約検証</text>
+            <rect x="295" y="24" width="276" height="80" rx="6" fill="#FFFFFF" stroke="#09090B" stroke-width="1"/>
+            <text x="310" y="50" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="12.5">02</text>
+            <text x="334" y="50" fill="#09090B" font-family="Inter, sans-serif" font-size="17" font-weight="600">Planner</text>
+            <text x="310" y="80" fill="#52525B" font-family="Noto Sans JP, sans-serif" font-size="13.5">ルール・閾値で候補作成と制約検証</text>
 
             <!-- Replan loop under Planner -->
-            <path d="M500 104 V140 H366 V108" stroke="#4D5450" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <polyline points="361,114 366,108 371,114" stroke="#4D5450" stroke-width="1.2" fill="none"/>
-            <text x="433" y="162" text-anchor="middle" fill="#4D5450" font-family="IBM Plex Sans JP, sans-serif" font-size="13.5">制約を満たせなければ再計画</text>
+            <path d="M500 104 V140 H366 V108" stroke="#71717A" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <polyline points="361,114 366,108 371,114" stroke="#71717A" stroke-width="1.2" fill="none"/>
+            <text x="433" y="162" text-anchor="middle" fill="#52525B" font-family="Noto Sans JP, sans-serif" font-size="13">制約を満たせなければ再計画</text>
 
             <!-- Arrow Planner -> Action -->
-            <line x1="571" y1="50" x2="640" y2="50" stroke="#1F6B4E" stroke-width="1.4"/>
-            <polyline points="634,45 640,50 634,55" stroke="#1F6B4E" stroke-width="1.4" fill="none"/>
+            <line x1="571" y1="50" x2="640" y2="50" stroke="#0055FF" stroke-width="1.5"/>
+            <polyline points="634,45 640,50 634,55" stroke="#0055FF" stroke-width="1.5" fill="none"/>
 
             <!-- Action box -->
-            <rect x="641" y="14" width="278" height="66" rx="4" fill="#EBF3EF" stroke="#1F6B4E" stroke-width="1"/>
-            <text x="656" y="40" fill="#1F6B4E" font-family="IBM Plex Mono, monospace" font-size="13">03</text>
-            <text x="680" y="40" fill="#141615" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600">Action</text>
-            <text x="656" y="64" fill="#141615" font-family="IBM Plex Sans JP, sans-serif" font-size="14">「◯時に◯◯」を理由つきで1件通知</text>
+            <rect x="641" y="14" width="278" height="66" rx="6" fill="#EFF6FF" stroke="#0055FF" stroke-width="1.2"/>
+            <text x="656" y="40" fill="#0055FF" font-family="JetBrains Mono, monospace" font-size="12.5">03</text>
+            <text x="680" y="40" fill="#09090B" font-family="Inter, sans-serif" font-size="17" font-weight="600">Action</text>
+            <text x="656" y="64" fill="#09090B" font-family="Noto Sans JP, sans-serif" font-size="13.5">「◯時に◯◯」を理由つきで1件通知</text>
 
             <!-- Warning branch -->
-            <path d="M571 84 H606 V120 H640" stroke="#A8401F" stroke-width="1.2"/>
-            <polyline points="634,115 640,120 634,125" stroke="#A8401F" stroke-width="1.2" fill="none"/>
-            <rect x="641" y="96" width="278" height="48" rx="4" fill="#F9ECE7" stroke="#A8401F" stroke-width="1"/>
-            <text x="656" y="125" fill="#A8401F" font-family="IBM Plex Sans JP, sans-serif" font-size="14" font-weight="500">締切超過時：計画は変えず警告のみ</text>
+            <path d="M571 84 H606 V120 H640" stroke="#C2410C" stroke-width="1.2"/>
+            <polyline points="634,115 640,120 634,125" stroke="#C2410C" stroke-width="1.2" fill="none"/>
+            <rect x="641" y="96" width="278" height="48" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="1"/>
+            <text x="656" y="125" fill="#C2410C" font-family="Noto Sans JP, sans-serif" font-size="13.5" font-weight="500">締切超過時：計画は変えず警告のみ</text>
           </svg>
 
           <!-- Mobile Vertical Flow Diagram (shown <= 760px) -->
@@ -296,8 +374,8 @@
             </div>
 
             <svg class="arch-mobile-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#141615" stroke-width="1.2"/>
-              <polyline points="7,15 12,20 17,15" stroke="#141615" stroke-width="1.2" fill="none"/>
+              <line x1="12" y1="2" x2="12" y2="20" stroke="#09090B" stroke-width="1.2"/>
+              <polyline points="7,15 12,20 17,15" stroke="#09090B" stroke-width="1.2" fill="none"/>
             </svg>
 
             <div class="arch-node">
@@ -310,8 +388,8 @@
             </div>
 
             <svg class="arch-mobile-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="20" stroke="#1F6B4E" stroke-width="1.4"/>
-              <polyline points="7,15 12,20 17,15" stroke="#1F6B4E" stroke-width="1.4" fill="none"/>
+              <line x1="12" y1="2" x2="12" y2="20" stroke="#0055FF" stroke-width="1.5"/>
+              <polyline points="7,15 12,20 17,15" stroke="#0055FF" stroke-width="1.5" fill="none"/>
             </svg>
 
             <div class="arch-node is-action">
@@ -354,33 +432,76 @@
       </div>
     </section>
 
-    <!-- Section 5: End-of-page CTA -->
+    <!-- 04 / CONTACT & PILOT -->
     <section class="section cta-section" aria-labelledby="cta-heading">
       <div class="container">
+        <div class="section-label">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span>04 / PILOT &amp; CONTACT</span>
+        </div>
         <div class="cta-box">
           <div class="cta-box-copy">
             <h2 class="cta-box-title" id="cta-heading">実際に動くデモを試す・PoCをご相談ください</h2>
             <p class="cta-box-desc">物流向けの「RestPilot v2」はブラウザからそのまま操作できます。業務・チームへの導入やPoCのご相談も受け付けています。</p>
           </div>
           <div class="cta-actions">
-            <a href="https://ryvekt-web.pages.dev/#contact" class="cta-btn" target="_blank" rel="noopener noreferrer">PoC・お問い合わせ<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://restpilot-v2-3x3.pages.dev/" class="cta-btn-secondary" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）<span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://ryvekt-web.pages.dev/#contact" class="cta-btn" target="_blank" rel="noopener noreferrer">PoC・お問い合わせ<span class="ext-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+            <a href="https://restpilot-v2-3x3.pages.dev/" class="cta-btn-secondary" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）<span class="ext-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="mono">LIFE OS by RYVEKT</div>
-      <div class="footer-links">
-        <a href="https://ryvekt-web.pages.dev/" target="_blank" rel="noopener noreferrer">RYVEKT<span class="ext-arrow" aria-hidden="true">↗</span></a>
-        <a href="https://ryvekt-web.pages.dev/#contact" target="_blank" rel="noopener noreferrer">お問い合わせ<span class="ext-arrow" aria-hidden="true">↗</span></a>
+  <!-- 背景色 #0a1230 は js/gomisenso.js の NIGHT と同色（空へ継ぎ目なくつなぐ） -->
+  <footer class="ryvekt-footer">
+    <div class="ryvekt-footer-inner">
+      <div class="ryvekt-footer-grid">
+        <div class="rf-brand">
+          <p class="rf-wordmark">LIFE OS</p>
+          <p class="rf-tagline">予定と体調から、次にやることを一つだけ決める</p>
+          <p class="rf-sub micro-label">BY RYVEKT — TOKYO × SYDNEY</p>
+        </div>
+
+        <nav aria-label="フッターナビゲーション" class="rf-col">
+          <ul>
+            <li><a href="#why">Overview</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="https://ryvekt-web.pages.dev/#contact" target="_blank" rel="noopener noreferrer">Contact <span class="rf-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a></li>
+          </ul>
+        </nav>
+
+        <ul class="rf-col">
+          <li><a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener noreferrer">RestPilot v2 <span class="rf-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a></li>
+          <li><a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener noreferrer">life-agent <span class="rf-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a></li>
+          <li><a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Floor OS <span class="rf-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a></li>
+          <li><a href="https://ryvekt-web.pages.dev/" target="_blank" rel="noopener noreferrer">RYVEKT Web <span class="rf-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a></li>
+        </ul>
+
+        <div class="rf-status">
+          <p class="rf-status-label micro-label">
+            <span class="rf-status-dot" aria-hidden="true"></span>
+            Engine Model
+          </p>
+          <p class="rf-status-val">STATE → PLANNER → ACTION</p>
+        </div>
+      </div>
+
+      <div class="rf-meta">
+        <p>© 2026 RYVEKT — LIFE OS</p>
+        <p class="mono">Tokyo Garbage War, 1973.05.22 <span id="gomisenso-clock" class="rf-clock">06:00</span></p>
       </div>
     </div>
+
+    <canvas
+      id="gomisenso"
+      role="img"
+      aria-label="東京ごみ戦争（1973年5月22日・江東区夢の島搬入阻止と自区内処理への転換）のピクセルアニメーション"
+      class="gomisenso-canvas"
+    ></canvas>
   </footer>
 
-  <script type="module" src="js/main.js?v=20261221"></script>
+  <script type="module" src="js/main.js?v=20261221-3"></script>
 </body>
 </html>

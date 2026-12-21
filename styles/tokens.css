@@ -1,26 +1,49 @@
 :root {
-  --bg-ground: #FAFAFA;
-  --bg-surface: #F2F3F0;
-  --bg-hover: #E9ECE7;
+  /* Surfaces (ryvekt-web Quiet Swiss Minimal Precision) */
+  --bg-ground: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --bg-surface-alt: #F8FAFC;
+  --bg-hover: #F4F4F5;
   --bg-white: #FFFFFF;
-  --ink-primary: #141615;
-  --ink-muted: #4D5450;
+  --bg-navy: #0A1230;
+
+  /* Ink */
+  --ink-primary: #09090B;
+  --ink-secondary: #52525B;
+  --ink-muted: #71717A;
+  --ink-subtle: #A1A1AA;
   --ink-on-accent: #FFFFFF;
-  --line-hairline: #DCDFD9;
-  --line-device: #A9B0A6;
-  --line-control: #858B84;
-  --line-swatch: #858B84;
-  --accent-action: #1F6B4E;
-  --accent-action-hover: #18573F;
-  --accent-action-soft: #EBF3EF;
-  --accent-warn: #A8401F;
-  --accent-warn-border: #C46A4D;
-  --accent-warn-soft: #F9ECE7;
-  --fixed-fill: #E4E6E2;
-  --font-sans: "IBM Plex Sans", "IBM Plex Sans JP", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --container-max: 1060px;
-  --header-height: 60px;
+
+  /* Borders & Hairlines */
+  --line-hairline: #E4E4E7;
+  --line-device: #E4E4E7;
+  --line-control: #D4D4D8;
+  --line-swatch: #A1A1AA;
+
+  /* Semantic Accents (RYVEKT Cobalt Blue + Editorial Vermilion) */
+  --accent-action: #0055FF;
+  --accent-action-hover: #0044CC;
+  --accent-action-soft: #EFF6FF;
+  --accent-action-border: #BFDBFE;
+
+  --accent-warn: #C2410C;
+  --accent-warn-border: #FDBA74;
+  --accent-warn-soft: #FFF7ED;
+
+  --fixed-fill: #F4F4F5;
+
+  /* Typography (Open-source stack for public repo; matches ryvekt-web Inter + Noto Sans JP + JetBrains Mono) */
+  --font-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Noto Sans JP", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Geometry & Elevation */
+  --radius-btn: 3px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-specimen: 0 1px 2px rgba(9, 9, 11, 0.03), 0 8px 24px -12px rgba(9, 9, 11, 0.07);
+
+  /* Layout */
+  --container-max: 1360px;
+  --header-height: 64px;
 }

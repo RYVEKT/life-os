@@ -1,5 +1,5 @@
-import { DEMO_DATA } from "./data/demo-data.js?v=20261221";
-import { SPRITE_LABELS } from "./sprite-renderer.js?v=20261221";
+import { DEMO_DATA } from "./data/demo-data.js?v=20261221-3";
+import { SPRITE_LABELS } from "./sprite-renderer.js?v=20261221-3";
 
 const VALID_TIMELINE_KINDS = new Set(["fixed", "logged", "proposed", "warn"]);
 const VALID_CHIP_KINDS = new Set(["action", "warn"]);
