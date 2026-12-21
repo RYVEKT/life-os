@@ -1,0 +1,81 @@
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ba-after-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ba-connectors,
+  .ba-out-arrow {
+    display: none;
+  }
+
+  .demo-stage,
+  .demo-stage.single-phone {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-device-switch {
+    display: block;
+  }
+
+  .demo-stage[data-mobile-view="phone"] .device-ipad {
+    display: none;
+  }
+
+  .demo-stage[data-mobile-view="ipad"] .device-phone {
+    display: none;
+  }
+
+  .phone-wrap {
+    align-items: center;
+  }
+
+  .day-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ruled-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding: 68px 0;
+  }
+
+  .section-tight-top {
+    padding-top: 44px;
+  }
+
+  .site-nav {
+    gap: 16px;
+    font-size: 13px;
+  }
+
+  .demo-shell,
+  .ba-panel {
+    padding: 16px;
+  }
+
+  .context-kv-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .now-dot {
+    animation: none;
+  }
+}
