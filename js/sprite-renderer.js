@@ -3,7 +3,7 @@ import { SPRITES } from "./data/sprites.js";
 const DEFAULT_PALETTE = {
   ink: "#141615",
   accentAction: "#1F6B4E",
-  accentWarn: "#A8401F",
+  accentWarn: "#B84A27",
 };
 
 export const SPRITE_LABELS = {

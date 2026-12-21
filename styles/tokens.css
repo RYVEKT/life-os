@@ -1,20 +1,16 @@
 :root {
   --bg-ground: #FAFAFA;
   --bg-surface: #F2F3F0;
-  --bg-hover: #E9ECE7;
   --bg-white: #FFFFFF;
   --ink-primary: #141615;
   --ink-muted: #5C635F;
   --ink-on-accent: #FFFFFF;
   --line-hairline: #DCDFD9;
-  --line-device: #A9B0A6;
-  --line-control: #858B84;
-  --line-swatch: #858B84;
+  --line-device: #BFC4BC;
+  --line-swatch: #9FA59D;
   --accent-action: #1F6B4E;
-  --accent-action-hover: #18573F;
   --accent-action-soft: #EBF3EF;
-  --accent-warn: #A8401F;
-  --accent-warn-border: #C46A4D;
+  --accent-warn: #B84A27;
   --accent-warn-soft: #F9ECE7;
   --fixed-fill: #E4E6E2;
   --font-sans: "IBM Plex Sans", "IBM Plex Sans JP", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
