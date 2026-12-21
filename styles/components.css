@@ -2,7 +2,7 @@
 .cta-btn {
   display: inline-block;
   background-color: var(--accent-action);
-  color: #FFFFFF;
+  color: var(--ink-on-accent);
   font-size: 15px;
   font-weight: 500;
   padding: 12px 22px;
@@ -37,7 +37,7 @@
 
 .seg-btn.active {
   background-color: var(--ink-primary);
-  color: #FFFFFF;
+  color: var(--ink-on-accent);
 }
 
 /* Phone Frame (9:19.5 vertical ratio feel, flat hairline border) */
@@ -51,7 +51,7 @@
   width: 286px;
   min-height: 620px;
   background-color: var(--bg-white);
-  border: 1px solid #BFC4BC;
+  border: 1px solid var(--line-device);
   border-radius: 30px;
   padding: 14px 14px 18px;
   display: flex;

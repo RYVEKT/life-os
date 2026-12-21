@@ -7,8 +7,10 @@ const demoCanvas = document.getElementById("demo-sprite");
 let activePreset = null;
 
 const animator = createSpriteAnimator((frame) => {
-  drawSprite(heroCanvas, "walk", frame, false);
-  if (activePreset) {
+  if (heroCanvas) {
+    drawSprite(heroCanvas, "walk", frame, false);
+  }
+  if (demoCanvas && activePreset) {
     drawSprite(demoCanvas, activePreset.sprite, frame, activePreset.isWarn);
   }
 });
@@ -20,4 +22,5 @@ createDemoController({
   },
 });
 
+animator.renderCurrent();
 animator.start();

@@ -101,43 +101,41 @@
             <span class="ba-caption">5つの入力を1本の時間軸に集約し、次の行動を1件だけ出す</span>
           </div>
 
-          <div id="ba-view-after">
-            <div class="ba-after-layout">
-              <div class="ba-inputs">
-                <div class="ba-input-row"><span>スマートウォッチ</span><span class="mono">活動・歩数</span></div>
-                <div class="ba-input-row"><span>スマホ万歩計</span><span class="mono">重複整理</span></div>
-                <div class="ba-input-row"><span>カレンダー</span><span class="mono">固定予定</span></div>
-                <div class="ba-input-row"><span>食事管理アプリ</span><span class="mono">12:20 昼食</span></div>
-                <div class="ba-input-row"><span>睡眠トラッカー</span><span class="mono">5h40m</span></div>
-              </div>
+          <div class="ba-after-layout">
+            <div class="ba-inputs">
+              <div class="ba-input-row"><span>スマートウォッチ</span><span class="mono">活動・歩数</span></div>
+              <div class="ba-input-row"><span>スマホ万歩計</span><span class="mono">重複整理</span></div>
+              <div class="ba-input-row"><span>カレンダー</span><span class="mono">固定予定</span></div>
+              <div class="ba-input-row"><span>食事管理アプリ</span><span class="mono">12:20 昼食</span></div>
+              <div class="ba-input-row"><span>睡眠トラッカー</span><span class="mono">5h40m</span></div>
+            </div>
 
-              <svg class="ba-connectors" viewBox="0 0 64 190" fill="none" aria-hidden="true">
-                <path d="M0 18 H32 V95 H64" stroke="#BFC4BC" stroke-width="1"/>
-                <path d="M0 56 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
-                <path d="M0 95 H64" stroke="#141615" stroke-width="1"/>
-                <path d="M0 134 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
-                <path d="M0 172 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
-              </svg>
+            <svg class="ba-connectors" viewBox="0 0 64 190" fill="none" aria-hidden="true">
+              <path d="M0 18 H32 V95 H64" stroke="#BFC4BC" stroke-width="1"/>
+              <path d="M0 56 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
+              <path d="M0 95 H64" stroke="#141615" stroke-width="1"/>
+              <path d="M0 134 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
+              <path d="M0 172 H32 V95" stroke="#BFC4BC" stroke-width="1"/>
+            </svg>
 
-              <div class="ba-core-box">
-                <div class="ba-core-title">LIFE OS Core（1本の時間軸）</div>
-                <ul class="ba-core-list">
-                  <li>重複した歩数データを統合し、いまの体の状態を整理</li>
-                  <li>15:00の固定予定を動かせない制約としてロック</li>
-                  <li>空いた30分枠に収まる候補から1件だけ逆算</li>
-                </ul>
-              </div>
+            <div class="ba-core-box">
+              <div class="ba-core-title">LIFE OS Core（1本の時間軸）</div>
+              <ul class="ba-core-list">
+                <li>重複した歩数データを統合し、いまの体の状態を整理</li>
+                <li>15:00の固定予定を動かせない制約としてロック</li>
+                <li>空いた30分枠に収まる候補から1件だけ逆算</li>
+              </ul>
+            </div>
 
-              <svg class="ba-out-arrow" viewBox="0 0 40 24" fill="none" aria-hidden="true">
-                <line x1="0" y1="12" x2="36" y2="12" stroke="#1F6B4E" stroke-width="1.5"/>
-                <polyline points="31,7 36,12 31,17" stroke="#1F6B4E" stroke-width="1.5" fill="none"/>
-              </svg>
+            <svg class="ba-out-arrow" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+              <line x1="0" y1="12" x2="36" y2="12" stroke="#1F6B4E" stroke-width="1.5"/>
+              <polyline points="31,7 36,12 31,17" stroke="#1F6B4E" stroke-width="1.5" fill="none"/>
+            </svg>
 
-              <div class="ba-output-card">
-                <div class="notif-kicker">出力は1件だけ</div>
-                <div class="notif-title mono">14:30 散歩 20分</div>
-                <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">15:00の予定まで30分</span></div>
-              </div>
+            <div class="ba-output-card">
+              <div class="notif-kicker">出力は1件だけ</div>
+              <div class="notif-title mono">14:30 散歩 20分</div>
+              <div class="notif-reason"><span class="nw">昼食から約2時間・</span><span class="nw">15:00の予定まで30分</span></div>
             </div>
           </div>
         </div>
@@ -153,14 +151,14 @@
         <div class="demo-shell">
           <!-- Domain Tabs -->
           <div class="demo-tabs" role="tablist" aria-label="用途領域の選択">
-            <button type="button" class="domain-tab active" data-domain="logistics" role="tab" aria-selected="true">
+            <button type="button" id="tab-logistics" class="domain-tab active" data-domain="logistics" role="tab" aria-selected="true" aria-controls="demo-stage" tabindex="0">
               <span>物流・タクシー（RestPilot）</span>
               <span class="tab-pill">実装中</span>
             </button>
-            <button type="button" class="domain-tab" data-domain="sports" role="tab" aria-selected="false">
+            <button type="button" id="tab-sports" class="domain-tab" data-domain="sports" role="tab" aria-selected="false" aria-controls="demo-stage" tabindex="-1">
               <span>スポーツチーム</span>
             </button>
-            <button type="button" class="domain-tab" data-domain="personal" role="tab" aria-selected="false">
+            <button type="button" id="tab-personal" class="domain-tab" data-domain="personal" role="tab" aria-selected="false" aria-controls="demo-stage" tabindex="-1">
               <span>個人（2C）</span>
             </button>
           </div>
@@ -174,13 +172,13 @@
           <!-- Mobile Phone/iPad Switch (shown on narrow screens for 2-device domains) -->
           <div class="mobile-device-switch" id="mobile-device-switch">
             <div class="segmented" role="tablist" aria-label="表示デバイスの切り替え">
-              <button type="button" class="seg-btn active" id="mob-btn-phone" role="tab" aria-selected="true">現場のiPhone</button>
-              <button type="button" class="seg-btn" id="mob-btn-ipad" role="tab" aria-selected="false">管理画面のiPad</button>
+              <button type="button" class="seg-btn active" id="mob-btn-phone" role="tab" aria-selected="true" tabindex="0">現場のiPhone</button>
+              <button type="button" class="seg-btn" id="mob-btn-ipad" role="tab" aria-selected="false" tabindex="-1">管理画面のiPad</button>
             </div>
           </div>
 
           <!-- Stage -->
-          <div class="demo-stage" id="demo-stage" data-mobile-view="phone">
+          <div class="demo-stage" id="demo-stage" role="tabpanel" aria-labelledby="tab-logistics" data-mobile-view="phone">
             <!-- Left: iPad or Personal Context Panel -->
             <div class="device-ipad" id="demo-left-slot"></div>
 
@@ -193,8 +191,8 @@
                   <span class="now-badge mono"><span class="now-dot" id="phone-dot" aria-hidden="true"></span><span id="phone-role">ドライバー</span></span>
                 </div>
 
-                <div class="notif-box" id="phone-notif-box">
-                  <canvas id="demo-sprite" class="pixel-canvas" width="24" height="24" aria-label="状態のドット絵"></canvas>
+                <div class="notif-box" id="phone-notif-box" aria-live="polite">
+                  <canvas id="demo-sprite" class="pixel-canvas" width="24" height="24" aria-label="運転中のドット絵アイコン"></canvas>
                   <div>
                     <div class="notif-kicker" id="phone-kicker"></div>
                     <div class="notif-title mono" id="phone-title"></div>
@@ -219,9 +217,9 @@
           </div>
           <div class="demo-links">
             <span class="demo-links-label">実際に動くデモ</span>
-            <a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener">RestPilot v2（物流）↗</a>
-            <a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener">life-agent（個人）↗</a>
-            <a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener">Floor OS（飲食）↗</a>
+            <a href="https://restpilot-v2-3x3.pages.dev/" target="_blank" rel="noopener noreferrer">RestPilot v2（物流）↗</a>
+            <a href="https://ryvekt.github.io/life-agent/" target="_blank" rel="noopener noreferrer">life-agent（個人）↗</a>
+            <a href="https://floor-os-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Floor OS（飲食）↗</a>
           </div>
           <p class="demo-footnote">※デモ内の時刻・走行時間・施設空き状況は動作イメージ用の仮データです。「◯」の閾値はPoCで根拠を取得した後に確定します。</p>
         </div>

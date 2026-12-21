@@ -1,4 +1,8 @@
 import { DEMO_DATA } from "./data/demo-data.js";
+import { SPRITE_LABELS } from "./sprite-renderer.js";
+
+const VALID_TIMELINE_KINDS = new Set(["fixed", "logged", "proposed", "warn"]);
+const VALID_CHIP_KINDS = new Set(["action", "warn"]);
 
 function escapeHtml(value) {
   return String(value)
@@ -9,16 +13,21 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+function sanitizeKind(kind, allowlist, fallback = "") {
+  return allowlist.has(kind) ? kind : fallback;
+}
+
 function renderRailBlocksHtml(railBlocks) {
   return railBlocks
-    .map(
-      (block) => `
-      <div class="rail-block ${escapeHtml(block.kind)}">
+    .map((block) => {
+      const kind = sanitizeKind(block.kind, VALID_TIMELINE_KINDS, "logged");
+      return `
+      <div class="rail-block ${kind}">
         <span class="rail-block-time mono">${escapeHtml(block.time)}</span>
         <span>${escapeHtml(block.text)}</span>
       </div>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
@@ -30,9 +39,8 @@ function renderIpadPanelHtml(ipad) {
   const rowsHtml = ipad.rows
     .map((row) => {
       const badge = row[3];
-      const badgeClass = badge.kind
-        ? `status-chip ${escapeHtml(badge.kind)}`
-        : "status-chip";
+      const chipKind = sanitizeKind(badge.kind, VALID_CHIP_KINDS);
+      const badgeClass = chipKind ? `status-chip ${chipKind}` : "status-chip";
       return `<tr>
         <td>${escapeHtml(row[0])}</td>
         <td>${escapeHtml(row[1])}</td>
@@ -101,9 +109,37 @@ function renderPersonalPanelHtml(preset) {
 }
 
 /**
+ * Enable WAI-ARIA horizontal tablist keyboard navigation (ArrowLeft/Right/Home/End).
+ */
+function bindTablistKeyboard(tabs, onActivate) {
+  const tabList = Array.from(tabs);
+  tabList.forEach((tab, idx) => {
+    tab.addEventListener("keydown", (event) => {
+      let nextIdx = null;
+      if (event.key === "ArrowRight") {
+        nextIdx = (idx + 1) % tabList.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIdx = (idx - 1 + tabList.length) % tabList.length;
+      } else if (event.key === "Home") {
+        nextIdx = 0;
+      } else if (event.key === "End") {
+        nextIdx = tabList.length - 1;
+      }
+      if (nextIdx === null) return;
+      event.preventDefault();
+      const targetTab = tabList[nextIdx];
+      onActivate(targetTab);
+      if (typeof targetTab.focus === "function") {
+        targetTab.focus();
+      }
+    });
+  });
+}
+
+/**
  * Initialize the interactive domain & time-preset demo controller.
  */
-export function createDemoController({ onPresetChange }) {
+export function createDemoController({ onPresetChange } = {}) {
   const domainTabs = document.querySelectorAll(".domain-tab");
   const timeButtonsEl = document.getElementById("time-buttons");
   const demoStage = document.getElementById("demo-stage");
@@ -121,12 +157,40 @@ export function createDemoController({ onPresetChange }) {
   const phoneReason = document.getElementById("phone-reason");
   const phoneTlLabel = document.getElementById("phone-tl-label");
   const phoneTimeline = document.getElementById("phone-timeline");
+  const demoSprite = document.getElementById("demo-sprite");
+
+  const requiredElements = [
+    timeButtonsEl,
+    demoStage,
+    leftSlot,
+    mobileSwitch,
+    mobBtnPhone,
+    mobBtnIpad,
+    phoneClock,
+    phoneDot,
+    phoneRole,
+    phoneNotifBox,
+    phoneKicker,
+    phoneTitle,
+    phoneReason,
+    phoneTlLabel,
+    phoneTimeline,
+  ];
+
+  if (!domainTabs.length || requiredElements.some((el) => !el)) {
+    return null;
+  }
 
   let currentDomain = "logistics";
   let currentPresetIdx = 0;
+  let renderedButtonsDomain = null;
+  let timeButtons = [];
 
   function getCurrentPreset() {
-    return DEMO_DATA[currentDomain].presets[currentPresetIdx];
+    const domainObj = DEMO_DATA[currentDomain];
+    if (!domainObj || !domainObj.presets.length) return null;
+    const clampedIdx = Math.min(Math.max(currentPresetIdx, 0), domainObj.presets.length - 1);
+    return domainObj.presets[clampedIdx];
   }
 
   function setMobileView(view) {
@@ -136,32 +200,41 @@ export function createDemoController({ onPresetChange }) {
     mobBtnIpad.classList.toggle("active", !isPhone);
     mobBtnPhone.setAttribute("aria-selected", String(isPhone));
     mobBtnIpad.setAttribute("aria-selected", String(!isPhone));
+    mobBtnPhone.setAttribute("tabindex", isPhone ? "0" : "-1");
+    mobBtnIpad.setAttribute("tabindex", isPhone ? "-1" : "0");
   }
 
-  function renderTimeButtons(domainObj) {
-    timeButtonsEl.textContent = "";
-    domainObj.presets.forEach((preset, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className =
-        "time-btn" +
-        (idx === currentPresetIdx ? " active" : "") +
-        (preset.isWarn ? " is-warn" : "");
-      btn.setAttribute("aria-pressed", String(idx === currentPresetIdx));
+  function syncTimeButtons(domainObj) {
+    // Rebuild button DOM only when domain changes to preserve keyboard focus on click/Enter
+    if (renderedButtonsDomain !== currentDomain) {
+      timeButtonsEl.textContent = "";
+      timeButtons = domainObj.presets.map((preset, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "time-btn" + (preset.isWarn ? " is-warn" : "");
 
-      const timeSpan = document.createElement("span");
-      timeSpan.className = "mono";
-      timeSpan.textContent = preset.timeLabel;
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "mono";
+        timeSpan.textContent = preset.timeLabel;
 
-      const descSpan = document.createElement("span");
-      descSpan.textContent = preset.descLabel;
+        const descSpan = document.createElement("span");
+        descSpan.textContent = preset.descLabel;
 
-      btn.append(timeSpan, descSpan);
-      btn.addEventListener("click", () => {
-        currentPresetIdx = idx;
-        render();
+        btn.append(timeSpan, descSpan);
+        btn.addEventListener("click", () => {
+          currentPresetIdx = idx;
+          render();
+        });
+        timeButtonsEl.appendChild(btn);
+        return btn;
       });
-      timeButtonsEl.appendChild(btn);
+      renderedButtonsDomain = currentDomain;
+    }
+
+    timeButtons.forEach((btn, idx) => {
+      const isActive = idx === currentPresetIdx;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
     });
   }
 
@@ -174,26 +247,38 @@ export function createDemoController({ onPresetChange }) {
     phoneTitle.textContent = preset.title;
     phoneReason.textContent = preset.reason;
     phoneTlLabel.textContent = domainObj.phoneTimelineLabel;
+    if (demoSprite) {
+      demoSprite.setAttribute(
+        "aria-label",
+        SPRITE_LABELS[preset.sprite] || "状態のドット絵アイコン"
+      );
+    }
     phoneTimeline.innerHTML = preset.timeline
-      .map(
-        (item) => `
-        <div class="tl-item ${escapeHtml(item.kind)}">
+      .map((item) => {
+        const kind = sanitizeKind(item.kind, VALID_TIMELINE_KINDS, "logged");
+        return `
+        <div class="tl-item ${kind}">
           <span class="tl-time mono">${escapeHtml(item.time)}</span>
           <span>${escapeHtml(item.text)}</span>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
   function render() {
     const domainObj = DEMO_DATA[currentDomain];
-    const preset = domainObj.presets[currentPresetIdx];
+    const preset = getCurrentPreset();
+    if (!domainObj || !preset) return;
 
     domainTabs.forEach((tab) => {
       const active = tab.dataset.domain === currentDomain;
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-selected", String(active));
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+      if (active && tab.id) {
+        demoStage.setAttribute("aria-labelledby", tab.id);
+      }
     });
 
     demoStage.classList.toggle("single-phone", !domainObj.hasIpad);
@@ -204,27 +289,34 @@ export function createDemoController({ onPresetChange }) {
       setMobileView("phone");
     }
 
-    renderTimeButtons(domainObj);
+    syncTimeButtons(domainObj);
     renderPhone(domainObj, preset);
     leftSlot.innerHTML = domainObj.hasIpad
       ? renderIpadPanelHtml(preset.ipad)
       : renderPersonalPanelHtml(preset);
 
-    onPresetChange(preset);
+    if (typeof onPresetChange === "function") {
+      onPresetChange(preset);
+    }
+  }
+
+  function selectDomain(nextDomain) {
+    if (!DEMO_DATA[nextDomain]) return;
+    currentDomain = nextDomain;
+    currentPresetIdx = 0;
+    render();
   }
 
   domainTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const nextDomain = tab.dataset.domain;
-      if (!DEMO_DATA[nextDomain]) return;
-      currentDomain = nextDomain;
-      currentPresetIdx = 0;
-      render();
-    });
+    tab.addEventListener("click", () => selectDomain(tab.dataset.domain));
   });
+  bindTablistKeyboard(domainTabs, (tab) => selectDomain(tab.dataset.domain));
 
   mobBtnPhone.addEventListener("click", () => setMobileView("phone"));
   mobBtnIpad.addEventListener("click", () => setMobileView("ipad"));
+  bindTablistKeyboard([mobBtnPhone, mobBtnIpad], (btn) => {
+    setMobileView(btn === mobBtnPhone ? "phone" : "ipad");
+  });
 
   render();
 

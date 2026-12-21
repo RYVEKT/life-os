@@ -151,7 +151,7 @@
 .domain-tab.active {
   background-color: var(--accent-action);
   border-color: var(--accent-action);
-  color: #FFFFFF;
+  color: var(--ink-on-accent);
 }
 
 .tab-pill {
@@ -201,13 +201,13 @@
 .time-btn.active {
   border-color: var(--ink-primary);
   background-color: var(--ink-primary);
-  color: #FFFFFF;
+  color: var(--ink-on-accent);
 }
 
 .time-btn.active.is-warn {
   border-color: var(--accent-warn);
   background-color: var(--accent-warn);
-  color: #FFFFFF;
+  color: var(--ink-on-accent);
 }
 
 .mobile-device-switch {
@@ -238,7 +238,7 @@
 /* iPad frame (4:3 horizontal dashboard feel, flat hairline border) */
 .ipad-frame {
   background-color: var(--bg-white);
-  border: 1px solid #BFC4BC;
+  border: 1px solid var(--line-device);
   border-radius: 18px;
   padding: 14px 16px 16px;
   min-height: 460px;
@@ -375,7 +375,7 @@
 }
 
 .swatch.fixed { background-color: var(--fixed-fill); }
-.swatch.logged { background-color: var(--bg-white); border: 1px solid #9FA59D; }
+.swatch.logged { background-color: var(--bg-white); border: 1px solid var(--line-swatch); }
 .swatch.proposed { background-color: var(--accent-action); }
 .swatch.warn { background-color: var(--accent-warn); }
 

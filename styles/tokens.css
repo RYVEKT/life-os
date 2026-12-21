@@ -4,7 +4,10 @@
   --bg-white: #FFFFFF;
   --ink-primary: #141615;
   --ink-muted: #5C635F;
+  --ink-on-accent: #FFFFFF;
   --line-hairline: #DCDFD9;
+  --line-device: #BFC4BC;
+  --line-swatch: #9FA59D;
   --accent-action: #1F6B4E;
   --accent-action-soft: #EBF3EF;
   --accent-warn: #B84A27;
@@ -15,4 +18,5 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --container-max: 1020px;
+  --header-height: 60px;
 }
