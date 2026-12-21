@@ -11,6 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   height: var(--header-height);
 }
 
@@ -21,6 +22,7 @@
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .brand-sub {
@@ -31,13 +33,42 @@
 
 .site-nav {
   display: flex;
-  gap: 24px;
+  align-items: center;
+  gap: 20px;
   font-size: 14px;
   color: var(--ink-muted);
 }
 
+.site-nav a {
+  position: relative;
+  padding: 4px 2px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
 .site-nav a:hover {
   color: var(--ink-primary);
+}
+
+.site-nav a.is-current {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.site-nav a.is-current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--accent-action);
+  border-radius: 1px;
+}
+
+.site-nav a.nav-external {
+  padding-left: 16px;
+  border-left: 1px solid var(--line-hairline);
 }
 
 /* Sections */
@@ -88,6 +119,11 @@
   flex-wrap: wrap;
 }
 
+.footer-links a {
+  transition: color 0.15s ease;
+}
+
 .footer-links a:hover {
+  color: var(--ink-primary);
   text-decoration: underline;
 }

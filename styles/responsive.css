@@ -6,7 +6,7 @@
 
   .ba-after-layout {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 10px;
   }
 
   .ba-connectors,
@@ -14,9 +14,13 @@
     display: none;
   }
 
-  .demo-stage,
-  .demo-stage.single-phone {
+  .ba-flow-arrow {
+    display: block;
+  }
+
+  .demo-stage {
     grid-template-columns: 1fr;
+    align-items: start;
   }
 
   .mobile-device-switch {
@@ -31,8 +35,13 @@
     display: none;
   }
 
-  .phone-wrap {
+  .device-phone {
     align-items: center;
+  }
+
+  .ipad-frame,
+  .personal-context-panel {
+    min-height: 0;
   }
 
   .day-rail {
@@ -43,24 +52,52 @@
     grid-template-columns: 1fr;
     gap: 8px;
   }
+
+  .cta-box {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .arch-diagram {
+    padding: 16px;
+    overflow-x: visible;
+  }
+
+  .arch-svg-desktop {
+    display: none;
+  }
+
+  .arch-flow-mobile {
+    display: flex;
+  }
 }
 
 @media (max-width: 560px) {
   .section {
-    padding: 68px 0;
+    padding: 64px 0;
   }
 
   .section-tight-top {
-    padding-top: 44px;
+    padding-top: 40px;
+  }
+
+  .cta-section {
+    padding: 56px 0;
   }
 
   .site-nav {
-    gap: 16px;
+    gap: 14px;
     font-size: 13px;
   }
 
+  .site-nav a.nav-external {
+    padding-left: 12px;
+  }
+
   .demo-shell,
-  .ba-panel {
+  .ba-panel,
+  .cta-box {
     padding: 16px;
   }
 
@@ -70,12 +107,57 @@
   }
 }
 
+@media (max-width: 400px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .demo-shell,
+  .ba-panel,
+  .cta-box {
+    padding: 14px;
+  }
+
+  .iphone-frame {
+    border-radius: 24px;
+    padding: 12px 12px 16px;
+  }
+
+  .tl-item {
+    grid-template-columns: 48px 1fr;
+    gap: 6px;
+    padding: 7px 8px;
+  }
+
+  .day-rail {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .now-dot {
+  .now-dot,
+  .is-updated {
     animation: none;
+  }
+
+  .skip-link,
+  .cta-btn,
+  .cta-btn-secondary,
+  .seg-btn,
+  .domain-tab,
+  .time-btn,
+  .site-nav a,
+  .footer-links a,
+  .notif-box,
+  .ipad-alert-strip {
+    transition: none;
   }
 }

@@ -18,8 +18,35 @@ body {
   color: var(--ink-primary);
 }
 
-/* Japanese line breaking: break at phrase boundaries, avoid orphans */
-p, li, td, th, h1, h2, h3, span, div {
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  background-color: var(--ink-primary);
+  color: var(--ink-on-accent);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  transform: translateY(-140%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--accent-action);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Japanese line breaking: scope auto-phrase to headings and prose only */
+p, li, h1, h2, h3, .notif-reason, .ipad-alert-strip {
   word-break: auto-phrase;
   line-break: strict;
 }
@@ -39,6 +66,7 @@ h1, h2, h3 {
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  word-break: keep-all;
 }
 
 a {
@@ -49,6 +77,11 @@ a {
 button {
   font-family: inherit;
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 button:focus-visible,
@@ -65,6 +98,13 @@ a:focus-visible {
 
 .hidden {
   display: none !important;
+}
+
+.ext-arrow {
+  display: inline-block;
+  font-size: 0.88em;
+  margin-left: 2px;
+  opacity: 0.85;
 }
 
 /* Pixel sprite canvas */
