@@ -45,7 +45,7 @@ export const DEMO_DATA = {
         descLabel: "休憩提案",
         sprite: "rest",
         isWarn: false,
-        kicker: "次の行動（1件のみ）",
+        kicker: "次の行動の提案",
         title: "13:30 休憩 30分（牧之原SA）",
         reason: "大型駐車枠の空きを確認済み・連続運転220分経過",
         timeline: [
@@ -123,7 +123,7 @@ export const DEMO_DATA = {
         descLabel: "練習から逆算",
         sprite: "meal_sleep",
         isWarn: false,
-        kicker: "次の行動（1件のみ）",
+        kicker: "次の行動の提案",
         title: "22:30 就寝目安（翌朝09:00練習）",
         reason: "明朝09:00の全体練習と必要睡眠時間から逆算",
         timeline: [
@@ -158,7 +158,7 @@ export const DEMO_DATA = {
         descLabel: "練習前の食事",
         sprite: "meal_sleep",
         isWarn: false,
-        kicker: "次の行動（1件のみ）",
+        kicker: "次の行動の提案",
         title: "07:15までに朝食",
         reason: "09:00の練習開始から約2時間前を基準に逆算",
         timeline: [
@@ -193,7 +193,7 @@ export const DEMO_DATA = {
         descLabel: "練習後の回復",
         sprite: "train",
         isWarn: false,
-        kicker: "次の行動（1件のみ）",
+        kicker: "次の行動の提案",
         title: "13:30 軽い回復運動 15分",
         reason: "午前練習の負荷記録と14:30の予定の空き枠から選定",
         timeline: [
@@ -205,7 +205,7 @@ export const DEMO_DATA = {
           path: "/team — コーチ管理画面",
           clock: "当日 13:00",
           bannerTitle: "午前練習完了：午後の空き枠に合わせた回復提案を配信",
-          bannerText: "午後の授業や移動予定を崩さず、回復アクションを1件だけ割り当てています。",
+          bannerText: "午後の授業や移動予定を崩さず、回復アクションを最適な枠に割り当てています。",
           isWarn: false,
           headers: ["選手", "午前練習", "午後の提案", "状態"],
           rows: [
@@ -236,7 +236,7 @@ export const DEMO_DATA = {
         descLabel: "食後",
         sprite: "walk",
         isWarn: false,
-        kicker: "次の行動（1件のみ）",
+        kicker: "次の行動の提案",
         title: "14:30 散歩 20分",
         reason: "昼食から約2時間・次の予定（15:00）まで30分",
         timeline: [
@@ -246,7 +246,7 @@ export const DEMO_DATA = {
         ],
         personalContext: {
           title: "個人向けはiPhone単体で完結",
-          sub: "管理画面はなく、端末内の記録とカレンダーだけを使って次の1手を通知します。",
+          sub: "管理画面はなく、端末内の記録とカレンダーだけを使って次の行動を通知します。",
           kv: [
             ["読み込んだ記録", "12:20 昼食記録 ／ 昨夜睡眠 6時間10分"],
             ["動かせない予定", "15:00 オンライン会議 ／ 17:00 外部打合せ"],
@@ -266,7 +266,7 @@ export const DEMO_DATA = {
         descLabel: "帰宅前",
         sprite: "train",
         isWarn: false,
-        kicker: "次の行動（1件のみ）",
+        kicker: "次の行動の提案",
         title: "19:00に筋トレ 30分",
         reason: "夕方の予定終了後・今夜の就寝予定（23:30）から逆算",
         timeline: [
@@ -276,7 +276,7 @@ export const DEMO_DATA = {
         ],
         personalContext: {
           title: "夜遅くなりすぎない運動枠を確保",
-          sub: "睡眠予定を圧迫しない時間帯の中から、無理なく動ける枠を1つだけ出します。",
+          sub: "睡眠予定を圧迫しない時間帯の中から、無理なく動ける枠を提案します。",
           kv: [
             ["読み込んだ記録", "14:30 散歩完了 ／ 今日の活動量ログ"],
             ["動かせない予定", "17:30 退勤 ／ 23:30 就寝予定"],
@@ -296,7 +296,7 @@ export const DEMO_DATA = {
         descLabel: "夜",
         sprite: "meal_sleep",
         isWarn: false,
-        kicker: "次の行動（1件のみ）",
+        kicker: "次の行動の提案",
         title: "21:00までに夕食",
         reason: "明日の起床予定（07:00）と23:30の就寝枠から逆算",
         timeline: [
