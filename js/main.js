@@ -1,6 +1,6 @@
 import { createDemoController } from "./demo.js?v=20261223-2";
 import { createSpriteAnimator, drawSprite } from "./sprite-renderer.js?v=20261223-2";
-import { initChromeControls } from "./pxbar.js?v=20261223-2";
+import { initChromeControls } from "./chrome.js?v=20261223-3";
 import { initDayFooter } from "./day-scene.js?v=20261223-2";
 
 const heroCanvas = document.getElementById("hero-sprite");
