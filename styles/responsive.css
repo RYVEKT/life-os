@@ -142,7 +142,11 @@
     margin-top: 48px;
   }
 
-  .gomisenso-canvas {
+  .rf-day {
+    flex-direction: row;
+  }
+
+  .day-canvas {
     height: 240px;
   }
 

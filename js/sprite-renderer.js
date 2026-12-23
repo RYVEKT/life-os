@@ -1,4 +1,4 @@
-import { SPRITES } from "./data/sprites.js?v=20261221-4";
+import { SPRITES } from "./data/sprites.js?v=20261223-2";
 
 const DEFAULT_PALETTE = {
   ink: "#09090B",

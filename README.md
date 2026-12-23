@@ -20,6 +20,7 @@ Built as static HTML + modular CSS + native ES Modules (no build step required f
     ├── main.js              # Entry point
     ├── demo.js              # Interactive domain/time-preset demo controller
     ├── sprite-renderer.js   # 24x24 pixel art canvas renderer & animation loop
+    ├── day-scene.js         # Footer pixel animation: a day planned with LIFE OS
     └── data/
         ├── demo-data.js     # Logistics / Sports / Personal demo scenarios
         └── sprites.js       # 4-frame 24x24 pixel sprite definitions

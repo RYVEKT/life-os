@@ -1,7 +1,7 @@
-import { createDemoController } from "./demo.js?v=20261221-4";
-import { createSpriteAnimator, drawSprite } from "./sprite-renderer.js?v=20261221-4";
-import { initChromeControls } from "./pxbar.js?v=20261221-4";
-import { initGomisensoFooter } from "./gomisenso.js?v=20261221-4";
+import { createDemoController } from "./demo.js?v=20261223-2";
+import { createSpriteAnimator, drawSprite } from "./sprite-renderer.js?v=20261223-2";
+import { initChromeControls } from "./pxbar.js?v=20261223-2";
+import { initDayFooter } from "./day-scene.js?v=20261223-2";
 
 const heroCanvas = document.getElementById("hero-sprite");
 const demoCanvas = document.getElementById("demo-sprite");
@@ -27,7 +27,7 @@ createDemoController({
 animator.renderCurrent();
 animator.start();
 initChromeControls();
-initGomisensoFooter();
+initDayFooter();
 
 /**
  * Highlight the header nav link corresponding to the section currently in view.

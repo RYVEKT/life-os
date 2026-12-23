@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/tokens.css?v=20261221-4">
-  <link rel="stylesheet" href="styles/base.css?v=20261221-4">
-  <link rel="stylesheet" href="styles/layout.css?v=20261221-4">
-  <link rel="stylesheet" href="styles/components.css?v=20261221-4">
-  <link rel="stylesheet" href="styles/sections.css?v=20261221-4">
-  <link rel="stylesheet" href="styles/responsive.css?v=20261221-4">
+  <link rel="stylesheet" href="styles/tokens.css?v=20261223-2">
+  <link rel="stylesheet" href="styles/base.css?v=20261223-2">
+  <link rel="stylesheet" href="styles/layout.css?v=20261223-2">
+  <link rel="stylesheet" href="styles/components.css?v=20261223-2">
+  <link rel="stylesheet" href="styles/sections.css?v=20261223-2">
+  <link rel="stylesheet" href="styles/responsive.css?v=20261223-2">
 </head>
 <body id="top">
   <a href="#main" class="skip-link">本文へ移動</a>
@@ -453,7 +453,7 @@
     </section>
   </main>
 
-  <!-- 背景色 #0a1230 は js/gomisenso.js の NIGHT と同色（空へ継ぎ目なくつなぐ） -->
+  <!-- 背景色 #0a1230 は js/day-scene.js の NIGHT と同色（空へ継ぎ目なくつなぐ） -->
   <footer class="ryvekt-footer">
     <div class="ryvekt-footer-inner">
       <div class="ryvekt-footer-grid">
@@ -490,18 +490,18 @@
 
       <div class="rf-meta">
         <p>© 2026 RYVEKT — LIFE OS</p>
-        <p class="mono">Tokyo Garbage War, 1973.05.22 <span id="gomisenso-clock" class="rf-clock">06:00</span></p>
+        <p class="rf-day" aria-hidden="true"><span id="day-clock" class="rf-clock">14:30</span> <span id="day-label" class="rf-day-label is-proposed">散歩 20分</span></p>
       </div>
     </div>
 
     <canvas
-      id="gomisenso"
+      id="day-scene"
       role="img"
-      aria-label="東京ごみ戦争（1973年5月22日・江東区夢の島搬入阻止と自区内処理への転換）のピクセルアニメーション"
-      class="gomisenso-canvas"
+      aria-label="LIFE OSの1日のピクセルアニメーション。1人が朝食、仕事、会議のあいだに、LIFE OSの提案で14:30に散歩、19:00に筋トレ、21:00までに夕食をとり、23:30に眠る"
+      class="day-canvas"
     ></canvas>
   </footer>
 
-  <script type="module" src="js/main.js?v=20261221-4"></script>
+  <script type="module" src="js/main.js?v=20261223-2"></script>
 </body>
 </html>
